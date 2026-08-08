@@ -283,6 +283,12 @@ td.rowlabel input[readonly]{
     <td class="rowlabel">รวมเด็กต่างชาติ<br><input type="text" id="walkin_child_intl_total" readonly placeholder="0"></td>
     <td class="rowlabel">รวมผู้ใหญ่ต่างชาติ<br><input type="text" id="walkin_adult_intl_total" readonly placeholder="0"></td>
 </tr>
+<tr class="total">
+    <td class="rowlabel">ยอดรวม Walkin</td>
+    <td class="rowlabel">ยอดรวมเด็ก Walkin<br><input type="text" id="walkin_child_grand_total" readonly placeholder="0"></td>
+    <td class="rowlabel">ยอดรวมผู้ใหญ่ Walkin<br><input type="text" id="walkin_adult_grand_total" readonly placeholder="0"></td>
+    <td class="rowlabel" colspan="2">ยอดรวม Walkin<br><input type="text" id="walkin_grand_total" readonly placeholder="0" style="max-width:none;"></td>
+</tr>
         </table>
       </div>
 
@@ -325,6 +331,13 @@ td.rowlabel input[readonly]{
     <td class="rowlabel">รวมยอด</td>
     <td><input type="text" name="group_child_total" id="group_child_total" placeholder="0" readonly></td>
     <td><input type="text" name="group_adult_total" id="group_adult_total" placeholder="0" readonly></td>
+</tr>
+<tr class="total">
+    <td class="rowlabel">ยอดรวมหมู่คณะ</td>
+    <td class="rowlabel">ยอดรวมเด็กหมู่คณะ<br><input type="text" id="group_child_grand_total" readonly placeholder="0"></td>
+    <td class="rowlabel">ยอดรวมผู้ใหญ่หมู่คณะ<br><input type="text" id="group_adult_grand_total" readonly placeholder="0"></td>
+    <td class="rowlabel" colspan="2">ยอดรวม Group<br><input type="text" id="group_grand_total" readonly placeholder="0" style="max-width:none;"></td>
+
 </tr>
         </table>
       </div>
@@ -870,9 +883,25 @@ td.rowlabel input[readonly]{
                placeholder="0">
     </div>
 
+    <div class="stat">
+        <div class="lbl">หมายเหตุ</div>
+
+        <textarea name="notes"
+                  id="notes"
+                  placeholder="ใส่หมายเหตุต่างๆ ที่นี่"
+                  style="width: 100%; min-height: 100px; padding: 8px; border: 1px solid #ccc; border-radius: 4px; font-family: Arial, sans-serif;"></textarea>
+    </div>
+
 </div>
 
-    <footer>แตะที่ช่องเพื่อกรอกข้อมูล</footer>
+    <footer>จัสตุรัสวิทยาศาสตร์ อพวช. เชียงใหม่</footer>
+
+    <p></p>
+    <div style="text-align:center; margin:16px 0;">
+        <img src="./Logo/NSMLOGO.png" alt="Logo 1" style="height:64px; margin:0 12px; vertical-align:middle;">
+        <img src="./Logo/InspireLAB.png" alt="Logo 2" style="height:64px; margin:0 12px; vertical-align:middle;">
+        <img src="./Logo/Innovationspace.png" alt="Logo 3" style="height:64px; margin:0 12px; vertical-align:middle;">
+    </div>
 
     <script>
 const days = [
@@ -911,6 +940,18 @@ function updateWalkinTotal() {
         document.getElementById(group + "_total").value = total;
     });
 
+    const childTotal =
+        (parseInt(document.getElementById("walkin_child_th_total").value) || 0) +
+        (parseInt(document.getElementById("walkin_child_intl_total").value) || 0);
+
+    const adultTotal =
+        (parseInt(document.getElementById("walkin_adult_th_total").value) || 0) +
+        (parseInt(document.getElementById("walkin_adult_intl_total").value) || 0);
+
+    document.getElementById("walkin_child_grand_total").value = childTotal;
+    document.getElementById("walkin_adult_grand_total").value = adultTotal;
+    document.getElementById("walkin_grand_total").value = childTotal + adultTotal;
+
     UpdateExhibition();
     updatePOSTotal();
 }
@@ -927,6 +968,11 @@ function updateGroupTotal() {
 
     document.getElementById("group_child_total").value = childTotal;
     document.getElementById("group_adult_total").value = adultTotal;
+
+    document.getElementById("group_child_grand_total").value = childTotal;
+    document.getElementById("group_adult_grand_total").value = adultTotal;
+    document.getElementById("group_grand_total").value = childTotal + adultTotal;
+
 
     UpdateExhibition();
 }
