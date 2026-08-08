@@ -221,8 +221,8 @@
 </head>
 <body>
 <div class="sheet">
-  <h1>แบบบันทึกจำนวนผู้เข้าชมกิจกรรม</h1>
-  <p class="subtitle">จัสตุรัสวิทยาศาสตร์ อพวช. เชียงใหม่</p÷>/.
+    <h1>แบบบันทึกจำนวนผู้เข้าชมกิจกรรม</h1>
+    <p class="subtitle">จัสตุรัสวิทยาศาสตร์ อพวช. เชียงใหม่</p>
 
 <div class="date-row">
     <label class="calendar-btn">
@@ -277,11 +277,53 @@
 </tr>
 
 <tr>
-    <td><input type="text" name="walkin_child_th_total" id="walkin_child_th_total" placeholder="0" readonly></td>
-    <td><input type="text" name="walkin_adult_th_total" id="walkin_adult_th_total" placeholder="0" readonly></td>
-    <td><input type="text" name="walkin_child_intl_total" id="walkin_child_intl_total" placeholder="0" readonly></td>
-    <td><input type="text" name="walkin_adult_intl_total" id="walkin_adult_intl_total" placeholder="0" readonly></td>
-</tr>
+        <th class="rowlabel">รายการ</th>
+        <th>จำนวน</th>
+    </tr>
+
+    <tr>
+        <td class="rowlabel">เด็กไทย (Walk-In)</td>
+        <td>
+            <input type="text"
+                   name="pos_child_th"
+                   id="pos_child_th"
+                   placeholder="0"
+                   readonly>
+        </td>
+    </tr>
+
+    <tr>
+        <td class="rowlabel">ผู้ใหญ่ไทย (Walk-In + กิจกรรม)</td>
+        <td>
+            <input type="text"
+                   name="pos_adult_th"
+                   id="pos_adult_th"
+                   placeholder="0"
+                   readonly>
+        </td>
+    </tr>
+
+    <tr>
+        <td class="rowlabel">เด็กต่างชาติ (Walk-In)</td>
+        <td>
+            <input type="text"
+                   name="pos_child_intl"
+                   id="pos_child_intl"
+                   placeholder="0"
+                   readonly>
+        </td>
+    </tr>
+
+    <tr>
+        <td class="rowlabel">ผู้ใหญ่ต่างชาติ (Walk-In + กิจกรรม)</td>
+        <td>
+            <input type="text"
+                   name="pos_adult_intl"
+                   id="pos_adult_intl"
+                   placeholder="0"
+                   readonly>
+        </td>
+    </tr>
         </table>
       </div>
 
@@ -353,20 +395,106 @@
            <div class="block">
         <p class="block-label">POS</p>
         <div class="pos-grid">
-          <table>
+<table>
+    <tr>
+        <th class="rowlabel">กิจกรรม</th>
+        <th>เด็ก</th>
+        <th>ผู้ใหญ่</th>
+    </tr>
+
+ <tr>
+            <td class="rowlabel">Walk Rally</td>
+            <td>
+                <input type="text"
+                       name="activity_walkrally_child"
+                       id="activity_walkrally_child"
+                       placeholder="0"
+                       oninput="updateExternalTotal()">
+            </td>
+            <td>
+                <input type="text"
+                       name="activity_walkrally_adult"
+                       id="activity_walkrally_adult"
+                       placeholder="0"
+                       oninput="updateExternalTotal()">
+            </td>
+        </tr>
+
+        <tr>
+            <td class="rowlabel">Mini Make and Play</td>
+            <td>
+                <input type="text"
+                       name="activity_miniplay_child"
+                       id="activity_miniplay_child"
+                       placeholder="0"
+                       oninput="updateExternalTotal()">
+            </td>
+            <td>
+                <input type="text"
+                       name="activity_miniplay_adult"
+                       id="activity_miniplay_adult"
+                       placeholder="0"
+                       oninput="updateExternalTotal()">
+            </td>
+        </tr>
+
+        <tr>
+            <td class="rowlabel">Don't Miss</td>
+            <td>
+                <input type="text"
+                       name="activity_other1_child"
+                       id="activity_other1_child"
+                       placeholder="0"
+                       oninput="updateExternalTotal()">
+            </td>
+            <td>
+                <input type="text"
+                       name="activity_other1_adult"
+                       id="activity_other1_adult"
+                       placeholder="0"
+                       oninput="updateExternalTotal()">
+            </td>
+        </tr>
+
+        <tr>
+            <td class="rowlabel">กิจกรรมอื่นๆ</td>
+            <td>
+                <input type="text"
+                       name="activity_other2_child"
+                       id="activity_other2_child"
+                       placeholder="0"
+                       oninput="updateExternalTotal()">
+            </td>
+            <td>
+                <input type="text"
+                       name="activity_other2_adult"
+                       id="activity_other2_adult"
+                       placeholder="0"
+                       oninput="updateExternalTotal()">
+            </td>
+        </tr>
+
+        <!-- ยอดรวม External -->
+        <tr class="total-room">
+    <td class="rowlabel">รวมยอด External Activity</td>
+    <td colspan="2">
+        <input type="text"
+               name="external_rooms_total"
+               id="external_rooms_total"
+               placeholder="0"
+               readonly
+               style="width:100%;">
+    </td>
+</tr>
+</table>
+            <table>
             <tr><th class="rowlabel">รายการ</th><th>จำนวน</th></tr>
             <tr><td class="rowlabel">เด็กไทย (Walk-In)</td><td><input type="text" name="pos_child_th" id="pos_child_th" placeholder="0"></td></tr>
             <tr><td class="rowlabel">ผู้ใหญ่ไทย (Walk-In + กิจกรรม)</td><td><input type="text" name="pos_adult_th" id="pos_adult_th" placeholder="0"></td></tr>
             <tr><td class="rowlabel">เด็กต่างชาติ (Walk-In)</td><td><input type="text" name="pos_child_intl" id="pos_child_intl" placeholder="0"></td></tr>
             <tr><td class="rowlabel">ผู้ใหญ่ต่างชาติ (Walk-In + กิจกรรม)</td><td><input type="text" name="pos_adult_intl" id="pos_adult_intl" placeholder="0"></td></tr>
           </table>
-          <table>
-            <tr><th class="rowlabel">กิจกรรม</th><th>เด็ก</th><th>ผู้ใหญ่</th></tr>
-            <tr><td class="rowlabel">Walk Rally</td><td><input type="text" name="activity_walkrally_child" id="activity_walkrally_child" placeholder="0"></td><td><input type="text" name="activity_walkrally_adult" id="activity_walkrally_adult" placeholder="0"></td></tr>
-            <tr><td class="rowlabel">Mini Make and Play</td><td><input type="text" name="activity_miniplay_child" id="activity_miniplay_child" placeholder="0"></td><td><input type="text" name="activity_miniplay_adult" id="activity_miniplay_adult" placeholder="0"></td></tr>
-            <tr><td class="rowlabel">กิจกรรมอื่นๆ</td><td><input type="text" name="activity_other1_child" id="activity_other1_child" placeholder="0"></td><td><input type="text" name="activity_other1_adult" id="activity_other1_adult" placeholder="0"></td></tr>
-            <tr><td class="rowlabel">กิจกรรมอื่นๆ</td><td><input type="text" name="activity_other2_child" id="activity_other2_child" placeholder="0"></td><td><input type="text" name="activity_other2_adult" id="activity_other2_adult" placeholder="0"></td></tr>
-          </table>
+
         </div>
       </div>
     </div>
@@ -401,10 +529,10 @@
                 </select>
             </td>
 
-            <td><input type="text" name="inspire_child_th_1" id="inspire_child_th_1" placeholder="0"></td>
-            <td><input type="text" name="inspire_adult_th_1" id="inspire_adult_th_1" placeholder="0"></td>
-            <td><input type="text" name="inspire_child_intl_1" id="inspire_child_intl_1" placeholder="0"></td>
-            <td><input type="text" name="inspire_adult_intl_1" id="inspire_adult_intl_1" placeholder="0"></td>
+            <td><input type="text" name="inspire_child_th_1" id="inspire_child_th_1" placeholder="0" oninput="updateInspireTotal()"></td>
+            <td><input type="text" name="inspire_adult_th_1" id="inspire_adult_th_1" placeholder="0" oninput="updateInspireTotal()"></td>
+            <td><input type="text" name="inspire_child_intl_1" id="inspire_child_intl_1" placeholder="0" oninput="updateInspireTotal()"></td>
+            <td><input type="text" name="inspire_adult_intl_1" id="inspire_adult_intl_1" placeholder="0" oninput="updateInspireTotal()"></td>
           </tr>
           <tr>
 <!-- ================= inspire2 ================= -->
@@ -420,8 +548,10 @@
                     <option value="">-----</option>
                 </select>
             </td>
-            <td><input type="text" name="inspire_child_th_2" id="inspire_child_th_2" placeholder="0"></td><td><input type="text" name="inspire_adult_th_2" id="inspire_adult_th_2" placeholder="0"></td><td><input type="text" name="inspire_child_intl_2" id="inspire_child_intl_2" placeholder="0"></td><td><input type="text" name="inspire_adult_intl_2" id="inspire_adult_intl_2" placeholder="0"></td>
-          </tr>
+            <td><input type="text" name="inspire_child_th_2" id="inspire_child_th_2" placeholder="0" oninput="updateInspireTotal()"></td>
+            <td><input type="text" name="inspire_adult_th_2" id="inspire_adult_th_2" placeholder="0" oninput="updateInspireTotal()"></td>
+            <td><input type="text" name="inspire_child_intl_2" id="inspire_child_intl_2" placeholder="0" oninput="updateInspireTotal()"></td>
+            <td><input type="text" name="inspire_adult_intl_2" id="inspire_adult_intl_2" placeholder="0" oninput="updateInspireTotal()"></td>          </tr>
           <tr>
 
             <!-- ================= inspire3 ================= -->
@@ -437,8 +567,10 @@
                     <option value="">-----</option>
                 </select>
             </td>
-            <td><input type="text" name="inspire_child_th_3" id="inspire_child_th_3" placeholder="0"></td><td><input type="text" name="inspire_adult_th_3" id="inspire_adult_th_3" placeholder="0"></td><td><input type="text" name="inspire_child_intl_3" id="inspire_child_intl_3" placeholder="0"></td><td><input type="text" name="inspire_adult_intl_3" id="inspire_adult_intl_3" placeholder="0"></td>
-          </tr>
+            <td><input type="text" name="inspire_child_th_3" id="inspire_child_th_3" placeholder="0" oninput="updateInspireTotal()"></td>
+            <td><input type="text" name="inspire_adult_th_3" id="inspire_adult_th_3" placeholder="0" oninput="updateInspireTotal()"></td>
+            <td><input type="text" name="inspire_child_intl_3" id="inspire_child_intl_3" placeholder="0" oninput="updateInspireTotal()"></td>
+            <td><input type="text" name="inspire_adult_intl_3" id="inspire_adult_intl_3" placeholder="0" oninput="updateInspireTotal()"></td>          </tr>
 
           <!-- ================= inspire4 ================= -->
         <td>
@@ -453,8 +585,10 @@
                     <option value="">-----</option>
                 </select>
             </td>
-            <td><input type="text" name="inspire_child_th_4" id="inspire_child_th_4" placeholder="0"></td><td><input type="text" name="inspire_adult_th_4" id="inspire_adult_th_4" placeholder="0"></td><td><input type="text" name="inspire_child_intl_4" id="inspire_child_intl_4" placeholder="0"></td><td><input type="text" name="inspire_adult_intl_4" id="inspire_adult_intl_4" placeholder="0"></td>
-          </tr>
+            <td><input type="text" name="inspire_child_th_4" id="inspire_child_th_4" placeholder="0" oninput="updateInspireTotal()"></td>
+            <td><input type="text" name="inspire_adult_th_4" id="inspire_adult_th_4" placeholder="0" oninput="updateInspireTotal()"></td>
+            <td><input type="text" name="inspire_child_intl_4" id="inspire_child_intl_4" placeholder="0" oninput="updateInspireTotal()"></td>
+            <td><input type="text" name="inspire_adult_intl_4" id="inspire_adult_intl_4" placeholder="0" oninput="updateInspireTotal()"></td>          </tr>
           <tr>
 <!-- ================= inspire5 ================= -->            
            <td>
@@ -468,8 +602,10 @@
                     <option value="">-----</option>
                 </select>
             </td>
-            <td><input type="text" name="inspire_child_th_5" id="inspire_child_th_5" placeholder="0"></td><td><input type="text" name="inspire_adult_th_5" id="inspire_adult_th_5" placeholder="0"></td><td><input type="text" name="inspire_child_intl_5" id="inspire_child_intl_5" placeholder="0"></td><td><input type="text" name="inspire_adult_intl_5" id="inspire_adult_intl_5" placeholder="0"></td>
-          </tr>
+            <td><input type="text" name="inspire_child_th_5" id="inspire_child_th_5" placeholder="0" oninput="updateInspireTotal()"></td>
+            <td><input type="text" name="inspire_adult_th_5" id="inspire_adult_th_5" placeholder="0" oninput="updateInspireTotal()"></td>
+            <td><input type="text" name="inspire_child_intl_5" id="inspire_child_intl_5" placeholder="0" oninput="updateInspireTotal()"></td>
+            <td><input type="text" name="inspire_adult_intl_5" id="inspire_adult_intl_5" placeholder="0" oninput="updateInspireTotal()"></td>          </tr>
 
 <!-- ================= inspire6 ================= -->            
             <td>
@@ -484,8 +620,10 @@
                     <option value="">-----</option>
                 </select>
             </td>
-            <td><input type="text" name="inspire_child_th_6" id="inspire_child_th_6" placeholder="0"></td><td><input type="text" name="inspire_adult_th_6" id="inspire_adult_th_6" placeholder="0"></td><td><input type="text" name="inspire_child_intl_6" id="inspire_child_intl_6" placeholder="0"></td><td><input type="text" name="inspire_adult_intl_6" id="inspire_adult_intl_6" placeholder="0"></td>
-          </tr>
+            <td><input type="text" name="inspire_child_th_6" id="inspire_child_th_6" placeholder="0" oninput="updateInspireTotal()"></td>
+            <td><input type="text" name="inspire_adult_th_6" id="inspire_adult_th_6" placeholder="0" oninput="updateInspireTotal()"></td>
+            <td><input type="text" name="inspire_child_intl_6" id="inspire_child_intl_6" placeholder="0" oninput="updateInspireTotal()"></td>
+            <td><input type="text" name="inspire_adult_intl_6" id="inspire_adult_intl_6" placeholder="0" oninput="updateInspireTotal()"></td>          </tr>
 
 
 <!-- ================= inspire7 ================= -->            
@@ -501,32 +639,61 @@
                     <option value="">-----</option>
                 </select>
             </td>
-            <td><input type="text" name="inspire_child_th_7" id="inspire_child_th_7" placeholder="0"></td><td><input type="text" name="inspire_adult_th_7" id="inspire_adult_th_7" placeholder="0"></td><td><input type="text" name="inspire_child_intl_7" id="inspire_child_intl_7" placeholder="0"></td><td><input type="text" name="inspire_adult_intl_7" id="inspire_adult_intl_7" placeholder="0"></td>
-          </tr>
+            <td><input type="text" name="inspire_child_th_7" id="inspire_child_th_7" placeholder="0" oninput="updateInspireTotal()"></td>
+            <td><input type="text" name="inspire_adult_th_7" id="inspire_adult_th_7" placeholder="0" oninput="updateInspireTotal()"></td>
+            <td><input type="text" name="inspire_child_intl_7" id="inspire_child_intl_7" placeholder="0" oninput="updateInspireTotal()"></td>
+            <td><input type="text" name="inspire_adult_intl_7" id="inspire_adult_intl_7" placeholder="0" oninput="updateInspireTotal()"></td>          
+        </tr>
 
           
 
       <tr class="total">
-            <td class="rowlabel">รวมยอด Lab</td>
-            <td></td>
-            <!-- รวมยอดเด็ก และ รวมยอดผู้ใหญ่ -->
-            <td class="rowlabel">รวมยอดเด็ก</td><td><input type="text" name="inspire_child_total" id="inspire_child_total" placeholder="0"></td>
-            <td class="rowlabel">รวมยอดผู้ใหญ่</td><td><input type="text" name="inspire_adult_total" id="inspire_adult_total" placeholder="0"></td>
-            <!-- แยกรายประเภท (เดิม) -->
-            <td style="display:none;"><input type="text" name="inspire_child_th_total" id="inspire_child_th_total" placeholder="0"></td>
-            <td style="display:none;"><input type="text" name="inspire_adult_th_total" id="inspire_adult_th_total" placeholder="0"></td>
-            <td style="display:none;"><input type="text" name="inspire_child_intl_total" id="inspire_child_intl_total" placeholder="0"></td>
-            <td style="display:none;"><input type="text" name="inspire_adult_intl_total" id="inspire_adult_intl_total" placeholder="0"></td>
-          </tr>
-          <tr class="total-room">
-            <td class="rowlabel">รวมยอดห้อง Lab ทั้งหมด</td>
-            <td colspan="5"><input type="text" name="inspire_rooms_total" id="inspire_rooms_total" placeholder="0" style="width:100%;"></td>
-            <!-- hidden per-type totals kept for compatibility -->
-            <td style="display:none;"></td>
-            <td style="display:none;"></td>
-            <td style="display:none;"></td>
-            <td style="display:none;"></td>
-          </tr>
+    <td class="rowlabel">รวมยอด Lab</td>
+    <td></td>
+
+    <td class="rowlabel">รวมยอดเด็ก</td>
+    <td>
+        <input type="text" name="inspire_child_total" id="inspire_child_total" readonly>
+    </td>
+
+    <td class="rowlabel">รวมยอดผู้ใหญ่</td>
+    <td>
+        <input type="text" name="inspire_adult_total" id="inspire_adult_total" readonly>
+    </td>
+
+    <!-- ซ่อนไว้สำหรับใช้คำนวณ -->
+    <td style="display:none;">
+        <input type="text" name="inspire_child_th_total" id="inspire_child_th_total" readonly>
+    </td>
+
+    <td style="display:none;">
+        <input type="text" name="inspire_adult_th_total" id="inspire_adult_th_total" readonly>
+    </td>
+
+    <td style="display:none;">
+        <input type="text" name="inspire_child_intl_total" id="inspire_child_intl_total" readonly>
+    </td>
+
+    <td style="display:none;">
+        <input type="text" name="inspire_adult_intl_total" id="inspire_adult_intl_total" readonly>
+    </td>
+</tr>
+
+<tr class="total-room">
+    <td class="rowlabel">รวมยอดห้อง Lab ทั้งหมด</td>
+    <td colspan="5">
+        <input type="text"
+               name="inspire_rooms_total"
+               id="inspire_rooms_total"
+               readonly
+               style="width:100%;">
+    </td>
+
+    <td style="display:none;"></td>
+    <td style="display:none;"></td>
+    <td style="display:none;"></td>
+    <td style="display:none;"></td>
+</tr>
               </table>
       </div>
 
@@ -548,8 +715,11 @@
                     <option value="">-----</option>
                 </select>
             </td>            
-            <td><input type="text" name="innovation_child_th_1" id="innovation_child_th_1" placeholder="0"></td><td><input type="text" name="innovation_adult_th_1" id="innovation_adult_th_1" placeholder="0"></td><td><input type="text" name="innovation_child_intl_1" id="innovation_child_intl_1" placeholder="0"></td><td><input type="text" name="innovation_adult_intl_1" id="innovation_adult_intl_1" placeholder="0"></td>
-          </tr>
+            <td><input type="text" name="innovation_child_th_1" id="innovation_child_th_1" placeholder="0" oninput="updateInnovationTotal()"></td>
+            <td><input type="text" name="innovation_adult_th_1" id="innovation_adult_th_1" placeholder="0" oninput="updateInnovationTotal()"></td>
+            <td><input type="text" name="innovation_child_intl_1" id="innovation_child_intl_1" placeholder="0" oninput="updateInnovationTotal()"></td>
+            <td><input type="text" name="innovation_adult_intl_1" id="innovation_adult_intl_1" placeholder="0" oninput="updateInnovationTotal()"></td>                    
+        </tr>
           <!-- ================= Innovation2 ================= -->   
           <tr>
            <td>
@@ -562,8 +732,12 @@
                 <select name="activity_staff_2" id="activity_staff_2" class="staff-select">
                     <option value="">-----</option>
                 </select>
-            </td>            <td><input type="text" name="innovation_child_th_2" id="innovation_child_th_2" placeholder="0"></td><td><input type="text" name="innovation_adult_th_2" id="innovation_adult_th_2" placeholder="0"></td><td><input type="text" name="innovation_child_intl_2" id="innovation_child_intl_2" placeholder="0"></td><td><input type="text" name="innovation_adult_intl_2" id="innovation_adult_intl_2" placeholder="0"></td>
-          </tr>
+            </td>            
+            <td><input type="text" name="innovation_child_th_2" id="innovation_child_th_2" placeholder="0" oninput="updateInnovationTotal()"></td>
+            <td><input type="text" name="innovation_adult_th_2" id="innovation_adult_th_2" placeholder="0" oninput="updateInnovationTotal()"></td>
+            <td><input type="text" name="innovation_child_intl_2" id="innovation_child_intl_2" placeholder="0" oninput="updateInnovationTotal()"></td>
+            <td><input type="text" name="innovation_adult_intl_2" id="innovation_adult_intl_2" placeholder="0" oninput="updateInnovationTotal()"></td>                              
+        </tr>
           <!-- ================= Innovation3 ================= -->   
           <tr>
            <td>
@@ -578,7 +752,10 @@
                     <option value="">-----</option>
                 </select>
             </td>
-            <td><input type="text" name="innovation_child_th_3" id="innovation_child_th_3" placeholder="0"></td><td><input type="text" name="innovation_adult_th_3" id="innovation_adult_th_3" placeholder="0"></td><td><input type="text" name="innovation_child_intl_3" id="innovation_child_intl_3" placeholder="0"></td><td><input type="text" name="innovation_adult_intl_3" id="innovation_adult_intl_3" placeholder="0"></td>
+            <td><input type="text" name="innovation_child_th_3" id="innovation_child_th_3" placeholder="0" oninput="updateInnovationTotal()"></td>
+            <td><input type="text" name="innovation_adult_th_3" id="innovation_adult_th_3" placeholder="0" oninput="updateInnovationTotal()"></td>
+            <td><input type="text" name="innovation_child_intl_3" id="innovation_child_intl_3" placeholder="0" oninput="updateInnovationTotal()"></td>
+            <td><input type="text" name="innovation_adult_intl_3" id="innovation_adult_intl_3" placeholder="0" oninput="updateInnovationTotal()"></td>
           </tr>
                     <!-- ================= Innovation4 ================= -->   
           <tr>
@@ -594,7 +771,10 @@
                     <option value="">-----</option>
                 </select>
             </td>
-            <td><input type="text" name="innovation_child_th_4" id="innovation_child_th_4" placeholder="0"></td><td><input type="text" name="innovation_adult_th_4" id="innovation_adult_th_4" placeholder="0"></td><td><input type="text" name="innovation_child_intl_4" id="innovation_child_intl_4" placeholder="0"></td><td><input type="text" name="innovation_adult_intl_4" id="innovation_adult_intl_4" placeholder="0"></td>
+            <td><input type="text" name="innovation_child_th_4" id="innovation_child_th_4" placeholder="0" oninput="updateInnovationTotal()"></td>
+            <td><input type="text" name="innovation_adult_th_4" id="innovation_adult_th_4" placeholder="0" oninput="updateInnovationTotal()"></td>
+            <td><input type="text" name="innovation_child_intl_4" id="innovation_child_intl_4" placeholder="0" oninput="updateInnovationTotal()"></td>
+            <td><input type="text" name="innovation_adult_intl_4" id="innovation_adult_intl_4" placeholder="0" oninput="updateInnovationTotal()"></td>
           </tr>
                     <!-- ================= Innovation5 ================= -->   
           <tr>
@@ -610,7 +790,10 @@
                     <option value="">-----</option>
                 </select>
             </td>
-            <td><input type="text" name="innovation_child_th_5" id="innovation_child_th_5" placeholder="0"></td><td><input type="text" name="innovation_adult_th_5" id="innovation_adult_th_5" placeholder="0"></td><td><input type="text" name="innovation_child_intl_5" id="innovation_child_intl_5" placeholder="0"></td><td><input type="text" name="innovation_adult_intl_5" id="innovation_adult_intl_5" placeholder="0"></td>
+            <td><input type="text" name="innovation_child_th_5" id="innovation_child_th_5" placeholder="0" oninput="updateInnovationTotal()"></td>
+            <td><input type="text" name="innovation_adult_th_5" id="innovation_adult_th_5" placeholder="0" oninput="updateInnovationTotal()"></td>
+            <td><input type="text" name="innovation_child_intl_5" id="innovation_child_intl_5" placeholder="0" oninput="updateInnovationTotal()"></td>
+            <td><input type="text" name="innovation_adult_intl_5" id="innovation_adult_intl_5" placeholder="0" oninput="updateInnovationTotal()"></td>
           </tr>
                     <!-- ================= Innovation6 ================= -->   
           <tr>
@@ -626,7 +809,10 @@
                     <option value="">-----</option>
                 </select>
             </td>
-            <td><input type="text" name="innovation_child_th_6" id="innovation_child_th_6" placeholder="0"></td><td><input type="text" name="innovation_adult_th_6" id="innovation_adult_th_6" placeholder="0"></td><td><input type="text" name="innovation_child_intl_6" id="innovation_child_intl_6" placeholder="0"></td><td><input type="text" name="innovation_adult_intl_6" id="innovation_adult_intl_6" placeholder="0"></td>
+            <td><input type="text" name="innovation_child_th_6" id="innovation_child_th_6" placeholder="0" oninput="updateInnovationTotal()"></td>
+            <td><input type="text" name="innovation_adult_th_6" id="innovation_adult_th_6" placeholder="0" oninput="updateInnovationTotal()"></td>
+            <td><input type="text" name="innovation_child_intl_6" id="innovation_child_intl_6" placeholder="0" oninput="updateInnovationTotal()"></td>
+            <td><input type="text" name="innovation_adult_intl_6" id="innovation_adult_intl_6" placeholder="0" oninput="updateInnovationTotal()"></td>
           </tr>
                     <!-- ================= Innovation7 ================= -->   
           <tr>
@@ -642,61 +828,91 @@
                     <option value="">-----</option>
                 </select>
             </td>
-            <td><input type="text" name="innovation_child_th_7" id="innovation_child_th_7" placeholder="0"></td><td><input type="text" name="innovation_adult_th_7" id="innovation_adult_th_7" placeholder="0"></td><td><input type="text" name="innovation_child_intl_7" id="innovation_child_intl_7" placeholder="0"></td><td><input type="text" name="innovation_adult_intl_7" id="innovation_adult_intl_7" placeholder="0"></td>
+            <td><input type="text" name="innovation_child_th_7" id="innovation_child_th_7" placeholder="0" oninput="updateInnovationTotal()"></td>
+            <td><input type="text" name="innovation_adult_th_7" id="innovation_adult_th_7" placeholder="0" oninput="updateInnovationTotal()"></td>
+            <td><input type="text" name="innovation_child_intl_7" id="innovation_child_intl_7" placeholder="0" oninput="updateInnovationTotal()"></td>
+            <td><input type="text" name="innovation_adult_intl_7" id="innovation_adult_intl_7" placeholder="0" oninput="updateInnovationTotal()"></td>
           </tr>
-          <tr class="total">
-            <td class="rowlabel">รวมยอด Innovation</td>
-            <td></td>
-            <!-- รวมยอดเด็ก และ รวมยอดผู้ใหญ่ -->
-            <td class="rowlabel">รวมยอดเด็ก</td><td><input type="text" name="innovation_child_total" id="innovation_child_total" placeholder="0"></td>
-            <td class="rowlabel">รวมยอดผู้ใหญ่</td><td><input type="text" name="innovation_adult_total" id="innovation_adult_total" placeholder="0"></td>
-            <!-- แยกรายประเภท (เดิม) -->
-            <td style="display:none;"><input type="text" name="innovation_child_th_total" id="innovation_child_th_total" placeholder="0"></td>
-            <td style="display:none;"><input type="text" name="innovation_adult_th_total" id="innovation_adult_th_total" placeholder="0"></td>
-            <td style="display:none;"><input type="text" name="innovation_child_intl_total" id="innovation_child_intl_total" placeholder="0"></td>
-            <td style="display:none;"><input type="text" name="innovation_adult_intl_total" id="innovation_adult_intl_total" placeholder="0"></td>
-          </tr>
-          <tr class="total-room">
-            <td class="rowlabel">รวมยอดห้อง Inno ทั้งหมด</td>
-            <td colspan="5"><input type="text" name="innovation_rooms_total" id="innovation_rooms_total" placeholder="0" style="width:100%;"></td>
-            <!-- hidden per-type totals kept for compatibility -->
-            <td style="display:none;"></td>
-            <td style="display:none;"></td>
-            <td style="display:none;"></td>
-            <td style="display:none;"></td>
-          </tr>
-        </table>
+     <tr class="total">
+    <td class="rowlabel">รวมยอด Inno</td>
+    <td></td>
+
+    <td class="rowlabel">รวมยอดเด็ก</td>
+    <td>
+        <input type="text" name="innovation_child_total" id="innovation_child_total" readonly>
+    </td>
+
+    <td class="rowlabel">รวมยอดผู้ใหญ่</td>
+    <td>
+        <input type="text" name="innovation_adult_total" id="innovation_adult_total" readonly>
+    </td>
+
+    <!-- ซ่อนไว้สำหรับใช้คำนวณ -->
+    <td style="display:none;">
+        <input type="text" name="innovation_child_th_total" id="innovation_child_th_total" readonly>
+    </td>
+
+    <td style="display:none;">
+        <input type="text" name="innovation_adult_th_total" id="innovation_adult_th_total" readonly>
+    </td>
+
+    <td style="display:none;">
+        <input type="text" name="innovation_child_intl_total" id="innovation_child_intl_total" readonly>
+    </td>
+
+    <td style="display:none;">
+        <input type="text" name="innovation_adult_intl_total" id="innovation_adult_intl_total" readonly>
+    </td>
+</tr>
+
+<tr class="total-room">
+    <td class="rowlabel">รวมยอดห้อง Innovation ทั้งหมด</td>
+    <td colspan="5">
+        <input type="text"
+               name="innovation_rooms_total"
+               id="innovation_rooms_total"
+               readonly
+               style="width:100%;">
+    </td>
+
+    <td style="display:none;"></td>
+    <td style="display:none;"></td>
+    <td style="display:none;"></td>
+    <td style="display:none;"></td>
+</tr>
+              </table>
       </div>
     </div>
   </div>
 
-  <div class="summary">
+<div class="summary">
+
     <div class="stat">
-      <div class="lbl">รวมยอดนิทรรศการ</div>
-      <input type="text" name="summary_exhibition_total" id="summary_exhibition_total" placeholder="0">
+        <div class="lbl">รวมยอดการทำกิจกรรม</div>
+
+        <input type="text"
+               name="summary_activity_total"
+               id="summary_activity_total"
+               readonly
+               placeholder="0">
     </div>
+
     <div class="stat">
-      <div class="lbl">รวมยอดกิจกรรม</div>
-      <input type="text" name="summary_activity_total" id="summary_activity_total" placeholder="0">
+        <div class="lbl">
+            รวมยอดผู้เข้าร่วมกิจกรรมทั้งหมด (กิจกรรม+นิทรรศการ)
+        </div>
+
+        <input type="text"
+               name="summary_AllDay_participants"
+               id="summary_AllDay_participants"
+               placeholder="0">
     </div>
-    <div class="stat">
-      <div class="lbl">รวมยอดผู้เข้าร่วมกิจกรรม (นิทรรศการ)</div>
-      <input type="text" name="summary_exhibition_participants" id="summary_exhibition_participants" placeholder="0">
-    </div>
-    <div class="stat">
-      <div class="lbl">รวมยอดผู้เข้าร่วมกิจกรรม (กิจกรรม)</div>
-      <input type="text" name="summary_activity_participants" id="summary_activity_participants" placeholder="0">
-    </div>
-  
+
 </div>
 
-  <footer>แตะที่ช่องเพื่อกรอกข้อมูล</footer>
-</div>
-</body>
-</html>
+    <footer>แตะที่ช่องเพื่อกรอกข้อมูล</footer>
 
-
-<script>
+    <script>
 const days = [
     "วันอาทิตย์","วันจันทร์","วันอังคาร",
     "วันพุธ","วันพฤหัสบดี","วันศุกร์","วันเสาร์"
@@ -736,6 +952,7 @@ function updateWalkinTotal() {
     });
 
     UpdateExhibition();
+    updatePOSTotal();
 }
 
 // แสดงค่าเริ่มต้น
@@ -779,7 +996,139 @@ function UpdateExhibition() {
 }
 
 
+// =====================
+// Inspire Lab Activities
+// =====================
+function updateInspireTotal() {
 
+    let childThTotal = 0;
+    let adultThTotal = 0;
+    let childIntlTotal = 0;
+    let adultIntlTotal = 0;
+
+    for (let i = 1; i <= 7; i++) {
+
+        childThTotal += parseInt(
+            document.getElementById("inspire_child_th_" + i).value
+        ) || 0;
+
+        adultThTotal += parseInt(
+            document.getElementById("inspire_adult_th_" + i).value
+        ) || 0;
+
+        childIntlTotal += parseInt(
+            document.getElementById("inspire_child_intl_" + i).value
+        ) || 0;
+
+        adultIntlTotal += parseInt(
+            document.getElementById("inspire_adult_intl_" + i).value
+        ) || 0;
+    }
+
+    const childTotal =
+        childThTotal + childIntlTotal;
+
+    const adultTotal =
+        adultThTotal + adultIntlTotal;
+
+    const total =
+        childTotal + adultTotal;
+
+
+    document.getElementById("inspire_child_th_total").value =
+        childThTotal;
+
+    document.getElementById("inspire_adult_th_total").value =
+        adultThTotal;
+
+    document.getElementById("inspire_child_intl_total").value =
+        childIntlTotal;
+
+    document.getElementById("inspire_adult_intl_total").value =
+        adultIntlTotal;
+
+
+    document.getElementById("inspire_child_total").value =
+        childTotal;
+
+    document.getElementById("inspire_adult_total").value =
+        adultTotal;
+
+    document.getElementById("inspire_rooms_total").value =
+        total;
+
+
+    // ส่งยอดไป Summary
+    updateSummaryActivityTotal();
+    updatePOSTotal();
+}
+
+// =====================
+// Innovation Lab Activities
+// =====================
+function updateInnovationTotal() {
+
+    let childThTotal = 0;
+    let adultThTotal = 0;
+    let childIntlTotal = 0;
+    let adultIntlTotal = 0;
+
+    for (let i = 1; i <= 7; i++) {
+
+        childThTotal += parseInt(
+            document.getElementById("innovation_child_th_" + i).value
+        ) || 0;
+
+        adultThTotal += parseInt(
+            document.getElementById("innovation_adult_th_" + i).value
+        ) || 0;
+
+        childIntlTotal += parseInt(
+            document.getElementById("innovation_child_intl_" + i).value
+        ) || 0;
+
+        adultIntlTotal += parseInt(
+            document.getElementById("innovation_adult_intl_" + i).value
+        ) || 0;
+    }
+
+    const childTotal =
+        childThTotal + childIntlTotal;
+
+    const adultTotal =
+        adultThTotal + adultIntlTotal;
+
+    const total =
+        childTotal + adultTotal;
+
+
+    document.getElementById("innovation_child_th_total").value =
+        childThTotal;
+
+    document.getElementById("innovation_adult_th_total").value =
+        adultThTotal;
+
+    document.getElementById("innovation_child_intl_total").value =
+        childIntlTotal;
+
+    document.getElementById("innovation_adult_intl_total").value =
+        adultIntlTotal;
+
+
+    document.getElementById("innovation_child_total").value =
+        childTotal;
+
+    document.getElementById("innovation_adult_total").value =
+        adultTotal;
+
+    document.getElementById("innovation_rooms_total").value =
+        total;
+
+
+    // ส่งยอดไป Summary
+    updateSummaryActivityTotal();
+    updatePOSTotal();
+}
 
 const activityStaff = [
     "นล",
@@ -842,11 +1191,20 @@ loadStaffDropdown();
 // โหลดครั้งแรก
 // =====================
 window.onload = function () {
-
     updateGroupTotal();
+    
     updateWalkinTotal();
+    
+    updateInspireTotal();
+    
+    updateInnovationTotal();
+
+    UpdateExhibition();
+
+    updatePOSTotal();
 
 };
+
 
 
 const inspireLabActivities = [
@@ -944,5 +1302,148 @@ function loadInnovationSpaceActivities() {
 
 
 loadInnovationSpaceActivities();
+
+
+
+
+// =====================
+// รวมยอดการทำกิจกรรมทั้งหมด
+// =====================
+function updateSummaryActivityTotal() {
+
+    const externalTotal =
+        parseInt(
+            document.getElementById("external_rooms_total").value
+        ) || 0;
+
+
+    const innovationTotal =
+        parseInt(
+            document.getElementById("innovation_rooms_total").value
+        ) || 0;
+
+
+    const inspireTotal =
+        parseInt(
+            document.getElementById("inspire_rooms_total").value
+        ) || 0;
+
+
+    const total =
+        externalTotal +
+        innovationTotal +
+        inspireTotal;
+
+
+    document.getElementById("summary_activity_total").value =
+        total;
+}
+
+function updateExternalTotal() {
+    let childTotal = 0;
+    let adultTotal = 0;
+
+    childTotal += parseInt(
+        document.getElementById("activity_walkrally_child").value
+    ) || 0;
+
+    adultTotal += parseInt(
+        document.getElementById("activity_walkrally_adult").value
+    ) || 0;
+
+    childTotal += parseInt(
+        document.getElementById("activity_miniplay_child").value
+    ) || 0;
+
+    adultTotal += parseInt(
+        document.getElementById("activity_miniplay_adult").value
+    ) || 0;
+
+    childTotal += parseInt(
+        document.getElementById("activity_other1_child").value
+    ) || 0;
+
+    adultTotal += parseInt(
+        document.getElementById("activity_other1_adult").value
+    ) || 0;
+
+    childTotal += parseInt(
+        document.getElementById("activity_other2_child").value
+    ) || 0;
+
+    adultTotal += parseInt(
+        document.getElementById("activity_other2_adult").value
+    ) || 0;
+
+    const total = childTotal + adultTotal;
+
+    document.getElementById("external_rooms_total").value = total;
+
+    updateSummaryActivityTotal();
+}
+// =====================
+// POS Total
+// =====================
+function updatePOSTotal() {
+
+    // เด็กไทย
+    const childTh =
+        parseInt(
+            document.getElementById("walkin_child_th_total").value
+        ) || 0;
+
+
+    // ผู้ใหญ่ไทย
+    const adultTh =
+        (parseInt(
+            document.getElementById("innovation_adult_th_total").value
+        ) || 0)
+        +
+        (parseInt(
+            document.getElementById("inspire_adult_th_total").value
+        ) || 0)
+        +
+        (parseInt(
+            document.getElementById("walkin_adult_th_total").value
+        ) || 0);
+
+
+    // เด็กต่างชาติ
+    const childIntl =
+        parseInt(
+            document.getElementById("walkin_child_intl_total").value
+        ) || 0;
+
+
+    // ผู้ใหญ่ต่างชาติ
+    const adultIntl =
+        (parseInt(
+            document.getElementById("innovation_adult_intl_total").value
+        ) || 0)
+        +
+        (parseInt(
+            document.getElementById("inspire_adult_intl_total").value
+        ) || 0)
+        +
+        (parseInt(
+            document.getElementById("walkin_adult_intl_total").value
+        ) || 0);
+
+
+    // =====================
+    // แสดงผล POS
+    // =====================
+    document.getElementById("pos_child_th").value =
+        childTh;
+
+    document.getElementById("pos_adult_th").value =
+        adultTh;
+
+    document.getElementById("pos_child_intl").value =
+        childIntl;
+
+    document.getElementById("pos_adult_intl").value =
+        adultIntl;
+}
 
 </script>
