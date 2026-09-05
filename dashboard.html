@@ -11,15 +11,22 @@
     />
     <style>
       :root {
-        --line: #ebebea;
-        --line-strong: #d9d9d6;
-        --ink: #37352f;
-        --muted: #9b9a97;
-        --label: #787774;
-        --bg: #f7f6f3;
+        --line: #eceef1;
+        --line-strong: #dde1e6;
+        --ink: #16181d;
+        --muted: #9aa1ac;
+        --label: #6b7280;
+        --bg: #f9fafb;
         --panel: #ffffff;
-        --accent: #2383e2;
-        --radius: 10px;
+        --accent: #4f46e5;
+        --radius: 16px;
+        /* categorical (validated: node scripts/validate_palette.js, light, surface #fff) */
+        --series-1: #2a78d6; /* walk-in */
+        --series-2: #eb6834; /* group */
+        --series-3: #1baf7a; /* inspire lab */
+        --series-4: #eda100; /* innovation space */
+        --series-5: #4a3aa7; /* external */
+        --grid: #e6e8eb;
       }
       * {
         box-sizing: border-box;
@@ -30,7 +37,7 @@
         padding: 0;
       }
       body {
-        padding: 20px;
+        padding: 24px;
         background: var(--bg);
         font-family:
           "Inter",
@@ -39,91 +46,130 @@
           "Noto Sans Thai",
           sans-serif;
         color: var(--ink);
+        -webkit-font-smoothing: antialiased;
       }
       .wrap {
-        max-width: 1200px;
+        max-width: 1240px;
         margin: 0 auto;
       }
+      .top {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 18px;
+        flex-wrap: wrap;
+      }
       h1 {
-        font-size: 20px;
+        font-size: 21px;
         font-weight: 700;
+        letter-spacing: -0.02em;
         margin: 0 0 2px;
       }
       .subtitle {
         font-size: 12px;
         color: var(--muted);
-        margin: 0 0 16px;
-      }
-      .config {
-        display: flex;
-        gap: 8px;
-        margin-bottom: 18px;
-        align-items: center;
-      }
-      .config input {
-        flex: 1;
-        font-family: inherit;
-        font-size: 12px;
-        padding: 8px 10px;
-        border: 1px solid var(--line-strong);
-        border-radius: 6px;
-        background: var(--panel);
-        color: var(--ink);
-      }
-      .btn {
-        appearance: none;
-        border: none;
-        cursor: pointer;
-        font-family: inherit;
-        font-size: 13px;
-        font-weight: 500;
-        padding: 8px 14px;
-        border-radius: 6px;
-        background: var(--ink);
-        color: #fff;
-      }
-      .btn:hover {
-        background: #000;
+        margin: 0;
       }
       #status {
-        font-size: 12px;
+        font-size: 11.5px;
         color: var(--muted);
-        margin-bottom: 12px;
       }
-      .cards {
+
+      /* ===== Bento grid ===== */
+      .bento-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-        gap: 10px;
-        margin-bottom: 20px;
+        grid-template-columns: repeat(12, 1fr);
+        gap: 14px;
+        margin-bottom: 14px;
       }
       .card {
         background: var(--panel);
         border: 1px solid var(--line);
         border-radius: var(--radius);
-        padding: 14px 16px;
+        padding: 16px 18px;
       }
-      .card .lbl {
+      .span-2 {
+        grid-column: span 2;
+      }
+      .span-4 {
+        grid-column: span 4;
+      }
+      .span-5 {
+        grid-column: span 5;
+      }
+      .span-7 {
+        grid-column: span 7;
+      }
+      .span-12 {
+        grid-column: span 12;
+      }
+      @media (max-width: 980px) {
+        .span-2,
+        .span-4,
+        .span-5,
+        .span-7 {
+          grid-column: span 12;
+        }
+      }
+
+      /* KPI tiles */
+      .kpi .lbl {
+        display: flex;
+        align-items: center;
+        gap: 6px;
         font-size: 11px;
         font-weight: 600;
         color: var(--label);
         text-transform: uppercase;
         letter-spacing: 0.05em;
-        margin-bottom: 6px;
+        margin-bottom: 8px;
       }
-      .card .val {
-        font-size: 24px;
-        font-weight: 700;
-      }
-      .card .sub {
-        font-size: 11px;
+      .kpi .lbl svg {
+        width: 13px;
+        height: 13px;
         color: var(--muted);
-        margin-top: 2px;
+        flex: none;
       }
+      .kpi .val {
+        font-size: 26px;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+        line-height: 1.1;
+      }
+      .kpi .sub {
+        font-size: 11.5px;
+        color: var(--muted);
+        margin-top: 3px;
+      }
+
+      .card-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 14px;
+        gap: 10px;
+      }
+      .card-head .t {
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+      }
+      .card-head .t .n {
+        color: var(--muted);
+        font-weight: 500;
+        font-size: 11px;
+        margin-left: 4px;
+      }
+
+      /* Tabs */
       .tabs {
         display: flex;
-        gap: 4px;
-        margin-bottom: 10px;
-        border-bottom: 1px solid var(--line-strong);
+        gap: 2px;
+        background: var(--bg);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 2px;
       }
       .tab {
         appearance: none;
@@ -131,26 +177,146 @@
         background: none;
         cursor: pointer;
         font-family: inherit;
-        font-size: 13px;
+        font-size: 12px;
         font-weight: 500;
         color: var(--label);
-        padding: 8px 14px;
-        border-bottom: 2px solid transparent;
-        margin-bottom: -1px;
+        padding: 5px 11px;
+        border-radius: 6px;
       }
       .tab.active {
         color: var(--ink);
-        border-bottom-color: var(--accent);
-      }
-      .panel {
-        display: none;
         background: var(--panel);
-        border: 1px solid var(--line);
-        border-radius: var(--radius);
-        padding: 12px 14px;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+      }
+
+      /* ===== Donut ===== */
+      .donut-wrap {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        flex-wrap: wrap;
+      }
+      .donut-svg {
+        flex: none;
+      }
+      .donut-total-val {
+        font-size: 22px;
+        font-weight: 700;
+      }
+      .donut-total-lbl {
+        font-size: 9.5px;
+        color: var(--muted);
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+      }
+      .legend {
+        flex: 1;
+        min-width: 150px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .legend-row {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 12px;
+      }
+      .legend-dot {
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        flex: none;
+      }
+      .legend-name {
+        flex: 1;
+        color: var(--ink);
+      }
+      .legend-val {
+        font-weight: 600;
+        color: var(--ink);
+        font-variant-numeric: tabular-nums;
+      }
+      .legend-pct {
+        color: var(--muted);
+        font-size: 11px;
+        min-width: 34px;
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+      }
+
+      /* ===== Bar chart ===== */
+      .chart-scroll {
         overflow-x: auto;
       }
-      .panel.active {
+      .bar-col {
+        cursor: pointer;
+      }
+      .bar-rect {
+        fill: var(--series-1);
+      }
+      .bar-col:hover .bar-rect {
+        fill: var(--accent);
+      }
+      .bar-tick {
+        font-size: 9px;
+        fill: var(--muted);
+      }
+      .bar-gridline {
+        stroke: var(--grid);
+        stroke-width: 1;
+      }
+      .bar-toplabel {
+        font-size: 10px;
+        font-weight: 700;
+        fill: var(--ink);
+      }
+
+      #tooltip {
+        position: fixed;
+        pointer-events: none;
+        background: var(--ink);
+        color: #fff;
+        font-size: 11px;
+        padding: 6px 9px;
+        border-radius: 6px;
+        line-height: 1.4;
+        z-index: 20;
+        opacity: 0;
+        transition: opacity 0.1s ease;
+        white-space: nowrap;
+      }
+      #tooltip .v {
+        font-weight: 700;
+      }
+
+      /* ===== Detail table (accessibility twin of the chart) ===== */
+      .detail-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        cursor: pointer;
+        font-size: 11.5px;
+        color: var(--label);
+        font-weight: 600;
+        margin-top: 14px;
+        padding-top: 12px;
+        border-top: 1px solid var(--line);
+      }
+      .detail-head svg {
+        width: 13px;
+        height: 13px;
+        transition: transform 0.15s ease;
+      }
+      .detail-head.open svg {
+        transform: rotate(180deg);
+      }
+      .detail-table {
+        display: none;
+        overflow-x: auto;
+        margin-top: 10px;
+      }
+      .detail-table.open {
         display: block;
       }
       table {
@@ -162,129 +328,97 @@
         border-bottom: 1px solid var(--line);
         padding: 6px 8px;
         text-align: right;
-        font-size: 12px;
+        font-size: 11.5px;
         white-space: nowrap;
+        font-variant-numeric: tabular-nums;
       }
       th:first-child,
       td:first-child {
         text-align: left;
+        font-variant-numeric: normal;
       }
       th {
         color: var(--label);
         font-weight: 600;
-        font-size: 10.5px;
+        font-size: 10px;
         text-transform: uppercase;
         letter-spacing: 0.03em;
       }
       tr:hover td {
-        background: rgba(55, 53, 47, 0.03);
-      }
-      .bar-cell {
-        display: flex;
-        align-items: center;
-        gap: 6px;
-        justify-content: flex-end;
-      }
-      .bar-track {
-        flex: 1;
-        max-width: 90px;
-        height: 6px;
-        background: var(--line);
-        border-radius: 3px;
-        overflow: hidden;
-      }
-      .bar-fill {
-        height: 100%;
-        background: var(--accent);
+        background: rgba(79, 70, 229, 0.04);
       }
       .empty {
         color: var(--muted);
         font-size: 13px;
-        padding: 20px;
+        padding: 30px 10px;
         text-align: center;
       }
     </style>
   </head>
   <body>
     <div class="wrap">
-      <h1>Dashboard สรุปผู้เข้าชม</h1>
-      <p class="subtitle">จัสตุรัสวิทยาศาสตร์ อพวช. เชียงใหม่ — ข้อมูลจาก Google Sheet</p>
-
-      <div class="config">
-        <input
-          type="text"
-          id="webAppUrl"
-          placeholder="วาง Web App URL (/exec) จาก Apps Script ตรงนี้"
-        />
-        <button class="btn" onclick="saveUrlAndLoad()">โหลดข้อมูล</button>
-      </div>
-      <div id="status"></div>
-
-      <div class="cards" id="cards"></div>
-
-      <div class="tabs">
-        <button class="tab active" data-panel="daily" onclick="switchTab('daily')">รายวัน</button>
-        <button class="tab" data-panel="monthly" onclick="switchTab('monthly')">รายเดือน</button>
-        <button class="tab" data-panel="yearly" onclick="switchTab('yearly')">รายปี</button>
+      <div class="top">
+        <div>
+          <h1>Dashboard สรุปผู้เข้าชม</h1>
+          <p class="subtitle">จัสตุรัสวิทยาศาสตร์ อพวช. เชียงใหม่</p>
+        </div>
+        <div id="status"></div>
       </div>
 
-      <div class="panel active" id="panel-daily"></div>
-      <div class="panel" id="panel-monthly"></div>
-      <div class="panel" id="panel-yearly"></div>
+      <div class="bento-grid" id="kpi-row"></div>
+
+      <div class="bento-grid">
+        <div class="card span-5">
+          <div class="card-head">
+            <span class="t">สัดส่วนผู้เข้าชม<span class="n">ข้อมูลรวมทั้งหมด</span></span>
+          </div>
+          <div id="donut-mount"></div>
+        </div>
+
+        <div class="card span-7">
+          <div class="card-head">
+            <span class="t">แนวโน้มผู้เข้าชม</span>
+            <div class="tabs">
+              <button class="tab active" data-range="daily" onclick="switchRange('daily')">รายวัน</button>
+              <button class="tab" data-range="monthly" onclick="switchRange('monthly')">รายเดือน</button>
+              <button class="tab" data-range="yearly" onclick="switchRange('yearly')">รายปี</button>
+            </div>
+          </div>
+          <div class="chart-scroll" id="bar-mount"></div>
+          <div class="detail-head" id="detail-toggle" onclick="toggleDetail()">
+            <span>ดูตารางข้อมูล</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </div>
+          <div class="detail-table" id="detail-table"></div>
+        </div>
+      </div>
     </div>
 
-    <script>
-      // Same Apps Script Web App URL used by index.html's SHEET_WEBAPP_URL.
-      // Stored in localStorage so you only paste it once per browser.
-      let WEBAPP_URL = localStorage.getItem("dashboard_webapp_url") || "";
+    <div id="tooltip"></div>
 
-      const FIELD_LABELS = {
-        summary_AllDay_participants: "รวมผู้เข้าชมทั้งหมด",
-        exhibition_grand_total: "นิทรรศการ",
-        summary_activity_total: "กิจกรรม",
-        walkin_grand_total: "Walk-in",
-        group_grand_total: "กลุ่ม",
-        inspire_rooms_total: "Inspire Lab",
-        innovation_rooms_total: "Innovation Space",
-        external_rooms_total: "กิจกรรมภายนอก",
-        pos_child_th: "POS เด็กไทย",
-        pos_adult_th: "POS ผู้ใหญ่ไทย",
-        pos_child_intl: "POS เด็กต่างชาติ",
-        pos_adult_intl: "POS ผู้ใหญ่ต่างชาติ",
-      };
-      const ROW_FIELDS = [
-        "summary_AllDay_participants",
-        "exhibition_grand_total",
-        "summary_activity_total",
-        "walkin_grand_total",
-        "group_grand_total",
-        "inspire_rooms_total",
-        "innovation_rooms_total",
-        "external_rooms_total",
+    <script>
+      // Deployed once via Code.gs; not shown in the UI on purpose.
+      const WEBAPP_URL =
+        "https://script.google.com/macros/s/AKfycbxPnXsTrneGS6XYtuX_Qnrecc8RfRo47v5XhMiFHKje1lWzEAVnswFSRk3sIY6aW1rXFQ/exec";
+
+      const COMPOSITION_FIELDS = [
+        { key: "walkin_grand_total", label: "Walk-in", color: "#2a78d6" },
+        { key: "group_grand_total", label: "กลุ่ม", color: "#eb6834" },
+        { key: "inspire_rooms_total", label: "Inspire Lab", color: "#1baf7a" },
+        { key: "innovation_rooms_total", label: "Innovation Space", color: "#eda100" },
+        { key: "external_rooms_total", label: "กิจกรรมภายนอก", color: "#4a3aa7" },
       ];
+
+      let RANGE_DATA = { daily: [], monthly: [], yearly: [] };
+      let currentRange = "daily";
 
       function setStatus(msg) {
         document.getElementById("status").textContent = msg;
       }
 
-      function switchTab(name) {
-        document
-          .querySelectorAll(".tab")
-          .forEach((t) => t.classList.toggle("active", t.dataset.panel === name));
-        document
-          .querySelectorAll(".panel")
-          .forEach((p) => p.classList.toggle("active", p.id === "panel-" + name));
-      }
-
-      function saveUrlAndLoad() {
-        const val = document.getElementById("webAppUrl").value.trim();
-        if (!val) {
-          setStatus("กรุณาวาง Web App URL ก่อน");
-          return;
-        }
-        WEBAPP_URL = val;
-        localStorage.setItem("dashboard_webapp_url", val);
-        loadData();
+      function toggleDetail() {
+        document.getElementById("detail-toggle").classList.toggle("open");
+        document.getElementById("detail-table").classList.toggle("open");
       }
 
       function jsonpFetch(url) {
@@ -296,105 +430,248 @@
             delete window[cbName];
             script.remove();
           };
-          script.onerror = () => reject(new Error("โหลดข้อมูลไม่สำเร็จ (ตรวจ URL / การ Deploy)"));
+          script.onerror = () =>
+            reject(new Error("โหลดข้อมูลไม่สำเร็จ (ตรวจการ Deploy ของ Code.gs)"));
           const sep = url.indexOf("?") === -1 ? "?" : "&";
           script.src = url + sep + "callback=" + cbName;
           document.body.appendChild(script);
         });
       }
 
-      function renderCards(summary) {
+      function fmt(n) {
+        return Math.round(n || 0).toLocaleString("th-TH");
+      }
+
+      // ---------- KPI row ----------
+      function renderKPIs(summary) {
         const g = summary.grand || {};
-        const cards = [
-          { lbl: "จำนวนวันที่บันทึก", val: summary.totalRecords ?? 0 },
+        const icon = (d) =>
+          `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+        const tiles = [
           {
             lbl: "ผู้เข้าชมรวมทั้งหมด",
-            val: (g.summary_AllDay_participants || 0).toLocaleString(),
+            icon: icon('<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path>'),
+            val: fmt(g.summary_AllDay_participants),
+            span: "span-4",
           },
           {
             lbl: "เฉลี่ยต่อวัน",
-            val: (summary.avgVisitorsPerDay || 0).toLocaleString(),
+            icon: icon('<line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line>'),
+            val: fmt(summary.avgVisitorsPerDay),
+            span: "span-2",
+          },
+          {
+            lbl: "จำนวนวันบันทึก",
+            icon: icon('<rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line>'),
+            val: fmt(summary.totalRecords),
+            span: "span-2",
           },
           {
             lbl: "วันที่คนเยอะสุด",
+            icon: icon('<polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline>'),
             val: summary.maxDay ? summary.maxDay.date : "-",
-            sub: summary.maxDay
-              ? (summary.maxDay.summary_AllDay_participants || 0).toLocaleString() + " คน"
-              : "",
-          },
-          {
-            lbl: "วันที่คนน้อยสุด",
-            val: summary.minDay ? summary.minDay.date : "-",
-            sub: summary.minDay
-              ? (summary.minDay.summary_AllDay_participants || 0).toLocaleString() + " คน"
-              : "",
+            sub: summary.maxDay ? fmt(summary.maxDay.summary_AllDay_participants) + " คน" : "",
+            span: "span-2",
           },
           {
             lbl: "ช่วงข้อมูล",
-            val: summary.dateFrom ? `${summary.dateFrom} → ${summary.dateTo}` : "-",
+            icon: icon('<rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line>'),
+            val: summary.dateFrom ? `${summary.dateFrom}` : "-",
+            sub: summary.dateTo ? `ถึง ${summary.dateTo}` : "",
+            span: "span-2",
           },
         ];
-        document.getElementById("cards").innerHTML = cards
+        document.getElementById("kpi-row").innerHTML = tiles
           .map(
-            (c) => `<div class="card">
-              <div class="lbl">${c.lbl}</div>
-              <div class="val">${c.val}</div>
-              ${c.sub ? `<div class="sub">${c.sub}</div>` : ""}
+            (t) => `<div class="card kpi ${t.span}">
+              <div class="lbl">${t.icon}${t.lbl}</div>
+              <div class="val">${t.val}</div>
+              ${t.sub ? `<div class="sub">${t.sub}</div>` : ""}
             </div>`,
           )
           .join("");
       }
 
-      function renderTable(panelId, rows, keyName, keyLabel) {
-        const el = document.getElementById(panelId);
-        if (!rows || !rows.length) {
+      // ---------- Donut ----------
+      function renderDonut(summary) {
+        const g = summary.grand || {};
+        const rows = COMPOSITION_FIELDS.map((f) => ({ ...f, value: g[f.key] || 0 }));
+        const total = rows.reduce((s, r) => s + r.value, 0);
+        const mount = document.getElementById("donut-mount");
+
+        if (!total) {
+          mount.innerHTML = '<div class="empty">ยังไม่มีข้อมูล</div>';
+          return;
+        }
+
+        const size = 168;
+        const r = 62;
+        const stroke = 26;
+        const c = 2 * Math.PI * r;
+        const gap = 3; // px gap between segments, surface-color
+        let offset = 0;
+
+        const segs = rows
+          .filter((row) => row.value > 0)
+          .map((row) => {
+            const pct = row.value / total;
+            const len = Math.max(pct * c - gap, 0);
+            const seg = `<circle class="donut-seg" cx="${size / 2}" cy="${size / 2}" r="${r}"
+              fill="none" stroke="${row.color}" stroke-width="${stroke}"
+              stroke-dasharray="${len} ${c - len}"
+              stroke-dashoffset="${-offset}"
+              transform="rotate(-90 ${size / 2} ${size / 2})"
+              data-label="${row.label}" data-value="${row.value}" data-pct="${(pct * 100).toFixed(1)}"></circle>`;
+            offset += pct * c;
+            return seg;
+          })
+          .join("");
+
+        const svg = `<svg class="donut-svg" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}">
+          ${segs}
+          <text x="${size / 2}" y="${size / 2 - 4}" text-anchor="middle" class="donut-total-val">${fmt(total)}</text>
+          <text x="${size / 2}" y="${size / 2 + 14}" text-anchor="middle" class="donut-total-lbl">รวม</text>
+        </svg>`;
+
+        const legend = rows
+          .map((row) => {
+            const pct = total ? ((row.value / total) * 100).toFixed(1) : "0.0";
+            return `<div class="legend-row">
+              <span class="legend-dot" style="background:${row.color}"></span>
+              <span class="legend-name">${row.label}</span>
+              <span class="legend-val">${fmt(row.value)}</span>
+              <span class="legend-pct">${pct}%</span>
+            </div>`;
+          })
+          .join("");
+
+        mount.innerHTML = `<div class="donut-wrap"><div>${svg}</div><div class="legend">${legend}</div></div>`;
+
+        mount.querySelectorAll(".donut-seg").forEach((el) => {
+          el.addEventListener("mousemove", (e) => showTooltip(e, el.dataset.label, `${fmt(el.dataset.value)} คน (${el.dataset.pct}%)`));
+          el.addEventListener("mouseleave", hideTooltip);
+        });
+      }
+
+      // ---------- Bar chart ----------
+      function switchRange(range) {
+        currentRange = range;
+        document.querySelectorAll(".tab").forEach((t) => t.classList.toggle("active", t.dataset.range === range));
+        renderBarChart(range);
+        renderDetailTable(range);
+      }
+
+      const RANGE_KEY = { daily: "date", monthly: "month", yearly: "year" };
+      const RANGE_LIMIT = { daily: 14, monthly: 12, yearly: 20 };
+
+      function renderBarChart(range) {
+        const mount = document.getElementById("bar-mount");
+        const keyName = RANGE_KEY[range];
+        let rows = RANGE_DATA[range] || [];
+        rows = rows.slice(-RANGE_LIMIT[range]);
+
+        if (!rows.length) {
+          mount.innerHTML = '<div class="empty">ยังไม่มีข้อมูล</div>';
+          return;
+        }
+
+        const barW = 24;
+        const gapW = 14;
+        const chartH = 180;
+        const padTop = 24;
+        const padBottom = 22;
+        const w = Math.max(rows.length * (barW + gapW) + gapW, 300);
+        const h = chartH + padTop + padBottom;
+        const maxVal = Math.max(...rows.map((r) => r.summary_AllDay_participants || 0), 1);
+        const niceMax = Math.ceil(maxVal / 4) * 4 || 4;
+
+        const gridLines = [0, 0.25, 0.5, 0.75, 1]
+          .map((f) => {
+            const y = padTop + chartH * (1 - f);
+            return `<line class="bar-gridline" x1="0" x2="${w}" y1="${y}" y2="${y}"></line>
+              <text class="bar-tick" x="2" y="${y - 3}">${fmt(niceMax * f)}</text>`;
+          })
+          .join("");
+
+        const maxIdx = rows.reduce((best, r, i) => (r.summary_AllDay_participants > rows[best].summary_AllDay_participants ? i : best), 0);
+
+        const bars = rows
+          .map((row, i) => {
+            const val = row.summary_AllDay_participants || 0;
+            const bh = (val / niceMax) * chartH;
+            const x = gapW + i * (barW + gapW);
+            const y = padTop + chartH - bh;
+            const label = row[keyName].slice(range === "daily" ? -5 : range === "monthly" ? -2 : 0);
+            const topLabel = i === maxIdx ? `<text class="bar-toplabel" x="${x + barW / 2}" y="${y - 6}" text-anchor="middle">${fmt(val)}</text>` : "";
+            return `<g class="bar-col" data-label="${row[keyName]}" data-value="${val}">
+              <rect x="${x}" y="${padTop}" width="${barW}" height="${chartH}" fill="transparent"></rect>
+              <rect class="bar-rect" x="${x}" y="${y}" width="${barW}" height="${Math.max(bh, 1)}" rx="4" ry="4"></rect>
+              ${topLabel}
+              <text class="bar-tick" x="${x + barW / 2}" y="${padTop + chartH + 14}" text-anchor="middle">${label}</text>
+            </g>`;
+          })
+          .join("");
+
+        mount.innerHTML = `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${gridLines}${bars}</svg>`;
+
+        mount.querySelectorAll(".bar-col").forEach((el) => {
+          el.addEventListener("mousemove", (e) => showTooltip(e, el.dataset.label, `${fmt(el.dataset.value)} คน`));
+          el.addEventListener("mouseleave", hideTooltip);
+        });
+      }
+
+      function renderDetailTable(range) {
+        const el = document.getElementById("detail-table");
+        const keyName = RANGE_KEY[range];
+        const keyLabel = { daily: "วันที่", monthly: "เดือน", yearly: "ปี" }[range];
+        const rows = (RANGE_DATA[range] || []).slice().reverse();
+        if (!rows.length) {
           el.innerHTML = '<div class="empty">ยังไม่มีข้อมูล</div>';
           return;
         }
-        const maxTotal = Math.max(
-          ...rows.map((r) => r.summary_AllDay_participants || 0),
-          1,
-        );
-        const head =
-          `<th>${keyLabel}</th>` +
-          ROW_FIELDS.map((f) => `<th>${FIELD_LABELS[f]}</th>`).join("");
+        const fields = [
+          ["summary_AllDay_participants", "รวม"],
+          ["exhibition_grand_total", "นิทรรศการ"],
+          ["summary_activity_total", "กิจกรรม"],
+          ["walkin_grand_total", "Walk-in"],
+          ["group_grand_total", "กลุ่ม"],
+        ];
+        const head = `<th>${keyLabel}</th>` + fields.map((f) => `<th>${f[1]}</th>`).join("");
         const body = rows
-          .map((r) => {
-            const cells = ROW_FIELDS.map((f, i) => {
-              const v = r[f] || 0;
-              if (i === 0) {
-                const pct = Math.round((v / maxTotal) * 100);
-                return `<td><div class="bar-cell"><div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div><span>${v.toLocaleString()}</span></div></td>`;
-              }
-              return `<td>${v.toLocaleString()}</td>`;
-            }).join("");
-            return `<tr><td>${r[keyName]}</td>${cells}</tr>`;
-          })
+          .map((r) => `<tr><td>${r[keyName]}</td>${fields.map((f) => `<td>${fmt(r[f[0]])}</td>`).join("")}</tr>`)
           .join("");
         el.innerHTML = `<table><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table>`;
       }
 
+      // ---------- Tooltip ----------
+      function showTooltip(e, label, value) {
+        const tt = document.getElementById("tooltip");
+        tt.innerHTML = `${label}<br><span class="v">${value}</span>`;
+        tt.style.left = e.clientX + 14 + "px";
+        tt.style.top = e.clientY + 14 + "px";
+        tt.style.opacity = "1";
+      }
+      function hideTooltip() {
+        document.getElementById("tooltip").style.opacity = "0";
+      }
+
+      // ---------- Load ----------
       async function loadData() {
-        if (!WEBAPP_URL) return;
         setStatus("กำลังโหลดข้อมูล...");
         try {
           const data = await jsonpFetch(WEBAPP_URL);
-          renderCards(data.summary || {});
-          renderTable("panel-daily", (data.daily || []).slice().reverse(), "date", "วันที่");
-          renderTable("panel-monthly", (data.monthly || []).slice().reverse(), "month", "เดือน");
-          renderTable("panel-yearly", (data.yearly || []).slice().reverse(), "year", "ปี");
-          setStatus("อัปเดตล่าสุด: " + new Date().toLocaleString("th-TH"));
+          RANGE_DATA = { daily: data.daily || [], monthly: data.monthly || [], yearly: data.yearly || [] };
+          renderKPIs(data.summary || {});
+          renderDonut(data.summary || {});
+          renderBarChart(currentRange);
+          renderDetailTable(currentRange);
+          setStatus("อัปเดตล่าสุด " + new Date().toLocaleTimeString("th-TH"));
         } catch (err) {
           setStatus(err.message);
         }
       }
 
-      window.addEventListener("DOMContentLoaded", () => {
-        if (WEBAPP_URL) {
-          document.getElementById("webAppUrl").value = WEBAPP_URL;
-          loadData();
-        }
-      });
+      window.addEventListener("DOMContentLoaded", loadData);
     </script>
   </body>
 </html>

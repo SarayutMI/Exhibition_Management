@@ -17,17 +17,17 @@
       rel="stylesheet"
     />
     <style>
-      /* ===== Notion-style palette ===== */
+      /* ===== Modern minimal palette (zinc + indigo accent) ===== */
       :root {
-        --line: #ebebea;
-        --line-strong: #d9d9d6;
-        --ink: #37352f;
-        --muted: #9b9a97;
-        --label: #787774;
-        --bg: #f7f6f3;
+        --line: #eceef1;
+        --line-strong: #dde1e6;
+        --ink: #16181d;
+        --muted: #9aa1ac;
+        --label: #6b7280;
+        --bg: #f9fafb;
         --panel: #ffffff;
-        --accent: #2383e2;
-        --radius: 10px;
+        --accent: #4f46e5;
+        --radius: 14px;
       }
       * {
         box-sizing: border-box;
@@ -54,15 +54,15 @@
       }
       .page-title {
         color: var(--ink);
-        font-weight: 800;
-        letter-spacing: -0.02em;
+        font-weight: 700;
+        letter-spacing: -0.03em;
       }
       .sheet {
         max-width: 1320px;
         margin: 0 auto;
         background: var(--panel);
         border-radius: var(--radius);
-        padding: 14px 28px 18px;
+        padding: 20px 32px 22px;
         border: 1px solid var(--line);
       }
       @media (min-width: 1500px) {
@@ -85,21 +85,21 @@
         border: none;
         cursor: pointer;
         font-family: inherit;
-        font-size: 14px;
+        font-size: 13px;
         font-weight: 500;
-        padding: 8px 16px;
-        border-radius: 6px;
+        padding: 9px 16px;
+        border-radius: 8px;
         transition:
-          transform 0.15s ease,
           opacity 0.15s ease,
-          background 0.15s ease;
+          background 0.15s ease,
+          border-color 0.15s ease;
         display: inline-flex;
         align-items: center;
-        gap: 8px;
+        gap: 7px;
         letter-spacing: 0.01em;
       }
       .btn:active {
-        transform: scale(0.97);
+        opacity: 0.8;
       }
       .btn-primary {
         background: var(--ink);
@@ -109,12 +109,14 @@
         background: #000000;
       }
       .btn-secondary {
-        background: #fff;
+        background: var(--panel);
         color: var(--ink);
         border: 1px solid var(--line-strong);
       }
       .btn-secondary:hover {
-        background: #f5f5f7;
+        background: var(--bg);
+        border-color: var(--accent);
+        color: var(--accent);
       }
       .btn svg {
         width: 15px;
@@ -123,9 +125,9 @@
 
       h1 {
         text-align: center;
-        font-size: 20px;
-        font-weight: 600;
-        letter-spacing: -0.01em;
+        font-size: 21px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
         margin: 0 0 2px;
       }
       .subtitle {
@@ -186,39 +188,39 @@
         font-size: 30px !important;
         font-weight: 800 !important;
       }
-      /* Notion-style pastel tags: computed value gets a soft tint, not a loud flat color */
+      /* Computed value gets a soft tonal tint; hue escalates with importance (subtotal -> grand total) */
       .tag-gray {
-        background: #f1f1ef !important;
-        color: #787774 !important;
+        background: #f1f2f4 !important;
+        color: #6b7280 !important;
       }
       .tag-yellow {
-        background: #fdecc8 !important;
-        color: #976f0c !important;
+        background: #fef3c7 !important;
+        color: #92400e !important;
       }
       .tag-orange {
-        background: #fadec9 !important;
-        color: #b35a00 !important;
+        background: #ffe4e6 !important;
+        color: #be123c !important;
       }
       .tag-blue {
-        background: #d3e5ef !important;
-        color: #1f5f8b !important;
+        background: #e0e7ff !important;
+        color: #3730a3 !important;
       }
       .tag-purple {
-        background: #e8deee !important;
-        color: #6b3fa0 !important;
+        background: #ede9fe !important;
+        color: #6d28d9 !important;
       }
       .tag-green {
-        background: #dbeddb !important;
-        color: #2f6846 !important;
+        background: #d1fae5 !important;
+        color: #047857 !important;
       }
 
-      /* ===== Bento cards: flat Notion-style panels, no gradients ===== */
+      /* ===== Bento cards: flat panels, no shadows/gradients ===== */
       .bento {
-        border-radius: 10px;
-        padding: 12px 14px 10px;
-        margin-bottom: 10px;
+        border-radius: 12px;
+        padding: 14px 16px 12px;
+        margin-bottom: 12px;
         background: var(--panel);
-        border: 1px solid var(--line-strong);
+        border: 1px solid var(--line);
       }
       .bento .block:last-child {
         margin-bottom: 0;
@@ -242,19 +244,19 @@
         color: var(--ink);
       }
       .bento-exhibit .dot {
-        background: #2383e2;
+        background: #4f46e5;
       }
       .bento-activity .dot {
-        background: #9065b0;
+        background: #7c3aed;
       }
       .bento-pos .dot {
-        background: #448361;
+        background: #059669;
       }
 
       .sub-bento {
-        background: #fbfbfa;
+        background: var(--bg);
         border: 1px solid var(--line);
-        border-radius: 8px;
+        border-radius: 10px;
         padding: 8px 10px 6px;
         margin-bottom: 8px;
       }
@@ -270,27 +272,27 @@
         color: var(--label);
         margin: 0 0 5px;
       }
-      /* ===== Notion-style database grid: full borders, quiet header row ===== */
+      /* ===== Data grid: quiet hairlines, no outer frame ===== */
       table {
         border-collapse: collapse;
         width: 100%;
-        border: 1px solid var(--line-strong);
       }
       th,
       td {
-        border: 1px solid var(--line);
+        border: none;
+        border-bottom: 1px solid var(--line);
         padding: 4px 5px;
         text-align: center;
         font-size: 11.5px;
         font-weight: 400;
       }
       th {
-        background: #f7f6f4;
+        background: transparent;
         font-weight: 600;
         color: var(--label);
         font-size: 9.5px;
         text-transform: uppercase;
-        letter-spacing: 0.03em;
+        letter-spacing: 0.04em;
         border-bottom: 1px solid var(--line-strong);
       }
       th.rowlabel,
@@ -301,15 +303,15 @@
         font-size: 10.5px;
       }
       tr:hover td {
-        background: rgba(55, 53, 47, 0.03);
+        background: rgba(79, 70, 229, 0.04);
       }
       tr.total td {
         font-weight: 600;
-        background: #f7f6f4;
+        background: var(--bg);
       }
       tr.total-room td {
         font-weight: 600;
-        background: #f1f1ef;
+        background: #f1f1f5;
       }
       input[type="text"] {
         width: 100%;
@@ -431,21 +433,21 @@
       }
       .pos-col-activity,
       .pos-col-summary {
-        background: #fbfbfa;
+        background: var(--bg);
         border: 1px solid var(--line);
-        border-radius: 8px;
+        border-radius: 10px;
         padding: 8px 10px 6px;
       }
       .sub-card-walkin {
-        background: #fbfbfa;
+        background: var(--bg);
         border: 1px solid var(--line);
-        border-radius: 8px;
+        border-radius: 10px;
         padding: 8px 10px 6px;
       }
       .sub-card-group {
-        background: #fbfbfa;
+        background: var(--bg);
         border: 1px solid var(--line);
-        border-radius: 8px;
+        border-radius: 10px;
         padding: 8px 10px 6px;
       }
       footer {
@@ -529,7 +531,7 @@
 
       textarea#notes {
         border: 1px solid var(--line-strong) !important;
-        border-radius: 8px;
+        border-radius: 10px;
         font-family: inherit !important;
       }
 
@@ -548,7 +550,7 @@
         min-height: 90px;
         padding: 10px;
         border: 1px solid var(--line-strong);
-        border-radius: 8px;
+        border-radius: 10px;
         background: var(--panel);
         font-family: inherit;
         font-size: 14px;
@@ -2705,9 +2707,8 @@
       ];
 
       // ===== Google Sheet logging =====
-      // Deploy Code.gs as a Web App (Execute as: Me, Access: Anyone) and paste
-      // the /exec URL below. Leave blank to disable the "บันทึกลง Sheet" button.
-      const SHEET_WEBAPP_URL = "";
+      const SHEET_WEBAPP_URL =
+        "https://script.google.com/macros/s/AKfycbxPnXsTrneGS6XYtuX_Qnrecc8RfRo47v5XhMiFHKje1lWzEAVnswFSRk3sIY6aW1rXFQ/exec";
 
       function collectFormData() {
         const data = {};
