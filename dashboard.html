@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Dashboard สรุปผู้เข้าชม</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --line: #ebebea;
+        --line-strong: #d9d9d6;
+        --ink: #37352f;
+        --muted: #9b9a97;
+        --label: #787774;
+        --bg: #f7f6f3;
+        --panel: #ffffff;
+        --accent: #2383e2;
+        --radius: 10px;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        padding: 20px;
+        background: var(--bg);
+        font-family:
+          "Inter",
+          -apple-system,
+          BlinkMacSystemFont,
+          "Noto Sans Thai",
+          sans-serif;
+        color: var(--ink);
+      }
+      .wrap {
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+      h1 {
+        font-size: 20px;
+        font-weight: 700;
+        margin: 0 0 2px;
+      }
+      .subtitle {
+        font-size: 12px;
+        color: var(--muted);
+        margin: 0 0 16px;
+      }
+      .config {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 18px;
+        align-items: center;
+      }
+      .config input {
+        flex: 1;
+        font-family: inherit;
+        font-size: 12px;
+        padding: 8px 10px;
+        border: 1px solid var(--line-strong);
+        border-radius: 6px;
+        background: var(--panel);
+        color: var(--ink);
+      }
+      .btn {
+        appearance: none;
+        border: none;
+        cursor: pointer;
+        font-family: inherit;
+        font-size: 13px;
+        font-weight: 500;
+        padding: 8px 14px;
+        border-radius: 6px;
+        background: var(--ink);
+        color: #fff;
+      }
+      .btn:hover {
+        background: #000;
+      }
+      #status {
+        font-size: 12px;
+        color: var(--muted);
+        margin-bottom: 12px;
+      }
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 10px;
+        margin-bottom: 20px;
+      }
+      .card {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 14px 16px;
+      }
+      .card .lbl {
+        font-size: 11px;
+        font-weight: 600;
+        color: var(--label);
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        margin-bottom: 6px;
+      }
+      .card .val {
+        font-size: 24px;
+        font-weight: 700;
+      }
+      .card .sub {
+        font-size: 11px;
+        color: var(--muted);
+        margin-top: 2px;
+      }
+      .tabs {
+        display: flex;
+        gap: 4px;
+        margin-bottom: 10px;
+        border-bottom: 1px solid var(--line-strong);
+      }
+      .tab {
+        appearance: none;
+        border: none;
+        background: none;
+        cursor: pointer;
+        font-family: inherit;
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--label);
+        padding: 8px 14px;
+        border-bottom: 2px solid transparent;
+        margin-bottom: -1px;
+      }
+      .tab.active {
+        color: var(--ink);
+        border-bottom-color: var(--accent);
+      }
+      .panel {
+        display: none;
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 12px 14px;
+        overflow-x: auto;
+      }
+      .panel.active {
+        display: block;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+      }
+      th,
+      td {
+        border-bottom: 1px solid var(--line);
+        padding: 6px 8px;
+        text-align: right;
+        font-size: 12px;
+        white-space: nowrap;
+      }
+      th:first-child,
+      td:first-child {
+        text-align: left;
+      }
+      th {
+        color: var(--label);
+        font-weight: 600;
+        font-size: 10.5px;
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+      }
+      tr:hover td {
+        background: rgba(55, 53, 47, 0.03);
+      }
+      .bar-cell {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        justify-content: flex-end;
+      }
+      .bar-track {
+        flex: 1;
+        max-width: 90px;
+        height: 6px;
+        background: var(--line);
+        border-radius: 3px;
+        overflow: hidden;
+      }
+      .bar-fill {
+        height: 100%;
+        background: var(--accent);
+      }
+      .empty {
+        color: var(--muted);
+        font-size: 13px;
+        padding: 20px;
+        text-align: center;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <h1>Dashboard สรุปผู้เข้าชม</h1>
+      <p class="subtitle">จัสตุรัสวิทยาศาสตร์ อพวช. เชียงใหม่ — ข้อมูลจาก Google Sheet</p>
+
+      <div class="config">
+        <input
+          type="text"
+          id="webAppUrl"
+          placeholder="วาง Web App URL (/exec) จาก Apps Script ตรงนี้"
+        />
+        <button class="btn" onclick="saveUrlAndLoad()">โหลดข้อมูล</button>
+      </div>
+      <div id="status"></div>
+
+      <div class="cards" id="cards"></div>
+
+      <div class="tabs">
+        <button class="tab active" data-panel="daily" onclick="switchTab('daily')">รายวัน</button>
+        <button class="tab" data-panel="monthly" onclick="switchTab('monthly')">รายเดือน</button>
+        <button class="tab" data-panel="yearly" onclick="switchTab('yearly')">รายปี</button>
+      </div>
+
+      <div class="panel active" id="panel-daily"></div>
+      <div class="panel" id="panel-monthly"></div>
+      <div class="panel" id="panel-yearly"></div>
+    </div>
+
+    <script>
+      // Same Apps Script Web App URL used by index.html's SHEET_WEBAPP_URL.
+      // Stored in localStorage so you only paste it once per browser.
+      let WEBAPP_URL = localStorage.getItem("dashboard_webapp_url") || "";
+
+      const FIELD_LABELS = {
+        summary_AllDay_participants: "รวมผู้เข้าชมทั้งหมด",
+        exhibition_grand_total: "นิทรรศการ",
+        summary_activity_total: "กิจกรรม",
+        walkin_grand_total: "Walk-in",
+        group_grand_total: "กลุ่ม",
+        inspire_rooms_total: "Inspire Lab",
+        innovation_rooms_total: "Innovation Space",
+        external_rooms_total: "กิจกรรมภายนอก",
+        pos_child_th: "POS เด็กไทย",
+        pos_adult_th: "POS ผู้ใหญ่ไทย",
+        pos_child_intl: "POS เด็กต่างชาติ",
+        pos_adult_intl: "POS ผู้ใหญ่ต่างชาติ",
+      };
+      const ROW_FIELDS = [
+        "summary_AllDay_participants",
+        "exhibition_grand_total",
+        "summary_activity_total",
+        "walkin_grand_total",
+        "group_grand_total",
+        "inspire_rooms_total",
+        "innovation_rooms_total",
+        "external_rooms_total",
+      ];
+
+      function setStatus(msg) {
+        document.getElementById("status").textContent = msg;
+      }
+
+      function switchTab(name) {
+        document
+          .querySelectorAll(".tab")
+          .forEach((t) => t.classList.toggle("active", t.dataset.panel === name));
+        document
+          .querySelectorAll(".panel")
+          .forEach((p) => p.classList.toggle("active", p.id === "panel-" + name));
+      }
+
+      function saveUrlAndLoad() {
+        const val = document.getElementById("webAppUrl").value.trim();
+        if (!val) {
+          setStatus("กรุณาวาง Web App URL ก่อน");
+          return;
+        }
+        WEBAPP_URL = val;
+        localStorage.setItem("dashboard_webapp_url", val);
+        loadData();
+      }
+
+      function jsonpFetch(url) {
+        return new Promise((resolve, reject) => {
+          const cbName = "cb_" + Date.now();
+          const script = document.createElement("script");
+          window[cbName] = (data) => {
+            resolve(data);
+            delete window[cbName];
+            script.remove();
+          };
+          script.onerror = () => reject(new Error("โหลดข้อมูลไม่สำเร็จ (ตรวจ URL / การ Deploy)"));
+          const sep = url.indexOf("?") === -1 ? "?" : "&";
+          script.src = url + sep + "callback=" + cbName;
+          document.body.appendChild(script);
+        });
+      }
+
+      function renderCards(summary) {
+        const g = summary.grand || {};
+        const cards = [
+          { lbl: "จำนวนวันที่บันทึก", val: summary.totalRecords ?? 0 },
+          {
+            lbl: "ผู้เข้าชมรวมทั้งหมด",
+            val: (g.summary_AllDay_participants || 0).toLocaleString(),
+          },
+          {
+            lbl: "เฉลี่ยต่อวัน",
+            val: (summary.avgVisitorsPerDay || 0).toLocaleString(),
+          },
+          {
+            lbl: "วันที่คนเยอะสุด",
+            val: summary.maxDay ? summary.maxDay.date : "-",
+            sub: summary.maxDay
+              ? (summary.maxDay.summary_AllDay_participants || 0).toLocaleString() + " คน"
+              : "",
+          },
+          {
+            lbl: "วันที่คนน้อยสุด",
+            val: summary.minDay ? summary.minDay.date : "-",
+            sub: summary.minDay
+              ? (summary.minDay.summary_AllDay_participants || 0).toLocaleString() + " คน"
+              : "",
+          },
+          {
+            lbl: "ช่วงข้อมูล",
+            val: summary.dateFrom ? `${summary.dateFrom} → ${summary.dateTo}` : "-",
+          },
+        ];
+        document.getElementById("cards").innerHTML = cards
+          .map(
+            (c) => `<div class="card">
+              <div class="lbl">${c.lbl}</div>
+              <div class="val">${c.val}</div>
+              ${c.sub ? `<div class="sub">${c.sub}</div>` : ""}
+            </div>`,
+          )
+          .join("");
+      }
+
+      function renderTable(panelId, rows, keyName, keyLabel) {
+        const el = document.getElementById(panelId);
+        if (!rows || !rows.length) {
+          el.innerHTML = '<div class="empty">ยังไม่มีข้อมูล</div>';
+          return;
+        }
+        const maxTotal = Math.max(
+          ...rows.map((r) => r.summary_AllDay_participants || 0),
+          1,
+        );
+        const head =
+          `<th>${keyLabel}</th>` +
+          ROW_FIELDS.map((f) => `<th>${FIELD_LABELS[f]}</th>`).join("");
+        const body = rows
+          .map((r) => {
+            const cells = ROW_FIELDS.map((f, i) => {
+              const v = r[f] || 0;
+              if (i === 0) {
+                const pct = Math.round((v / maxTotal) * 100);
+                return `<td><div class="bar-cell"><div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div><span>${v.toLocaleString()}</span></div></td>`;
+              }
+              return `<td>${v.toLocaleString()}</td>`;
+            }).join("");
+            return `<tr><td>${r[keyName]}</td>${cells}</tr>`;
+          })
+          .join("");
+        el.innerHTML = `<table><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table>`;
+      }
+
+      async function loadData() {
+        if (!WEBAPP_URL) return;
+        setStatus("กำลังโหลดข้อมูล...");
+        try {
+          const data = await jsonpFetch(WEBAPP_URL);
+          renderCards(data.summary || {});
+          renderTable("panel-daily", (data.daily || []).slice().reverse(), "date", "วันที่");
+          renderTable("panel-monthly", (data.monthly || []).slice().reverse(), "month", "เดือน");
+          renderTable("panel-yearly", (data.yearly || []).slice().reverse(), "year", "ปี");
+          setStatus("อัปเดตล่าสุด: " + new Date().toLocaleString("th-TH"));
+        } catch (err) {
+          setStatus(err.message);
+        }
+      }
+
+      window.addEventListener("DOMContentLoaded", () => {
+        if (WEBAPP_URL) {
+          document.getElementById("webAppUrl").value = WEBAPP_URL;
+          loadData();
+        }
+      });
+    </script>
+  </body>
+</html>

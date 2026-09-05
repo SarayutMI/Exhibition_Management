@@ -5,17 +5,29 @@
     <title>
       แบบบันทึกจำนวนผู้เข้าชมกิจกรรม จัสตุรัสวิทยาศาสตร์ อพวช.เชียงใหม่
     </title>
+    <!-- Tailwind: preflight off so it only adds utilities, never fights the existing hand-tuned CSS below -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = { corePlugins: { preflight: false } };
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
     <style>
+      /* ===== Notion-style palette ===== */
       :root {
-        --line: #e8e8ed;
-        --line-strong: #d2d2d7;
-        --ink: #1d1d1f;
-        --muted: #86868b;
-        --label: #6e6e73;
-        --bg: #f5f5f7;
+        --line: #ebebea;
+        --line-strong: #d9d9d6;
+        --ink: #37352f;
+        --muted: #9b9a97;
+        --label: #787774;
+        --bg: #f7f6f3;
         --panel: #ffffff;
-        --accent: #0071e3;
-        --radius: 14px;
+        --accent: #2383e2;
+        --radius: 10px;
       }
       * {
         box-sizing: border-box;
@@ -26,29 +38,44 @@
         padding: 0;
       }
       body {
-        padding: 32px 20px 80px;
+        padding: 18px 20px 40px;
         background: var(--bg);
         font-family:
-          -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue",
-          "Noto Sans Thai", "Sarabun", sans-serif;
+          "Inter",
+          -apple-system,
+          BlinkMacSystemFont,
+          "SF Pro Text",
+          "Helvetica Neue",
+          "Noto Sans Thai",
+          "Sarabun",
+          sans-serif;
         color: var(--ink);
         -webkit-font-smoothing: antialiased;
+      }
+      .page-title {
+        color: var(--ink);
+        font-weight: 800;
+        letter-spacing: -0.02em;
       }
       .sheet {
         max-width: 1320px;
         margin: 0 auto;
         background: var(--panel);
         border-radius: var(--radius);
-        padding: 36px 40px 28px;
-        box-shadow:
-          0 1px 2px rgba(0, 0, 0, 0.04),
-          0 8px 30px rgba(0, 0, 0, 0.05);
+        padding: 14px 28px 18px;
+        border: 1px solid var(--line);
+      }
+      @media (min-width: 1500px) {
+        .sheet,
+        .toolbar {
+          max-width: 1840px;
+        }
       }
 
       /* ===== Toolbar ===== */
       .toolbar {
         max-width: 1320px;
-        margin: 0 auto 16px;
+        margin: 0 auto 10px;
         display: flex;
         justify-content: flex-end;
         gap: 10px;
@@ -60,8 +87,8 @@
         font-family: inherit;
         font-size: 14px;
         font-weight: 500;
-        padding: 10px 20px;
-        border-radius: 980px;
+        padding: 8px 16px;
+        border-radius: 6px;
         transition:
           transform 0.15s ease,
           opacity 0.15s ease,
@@ -75,11 +102,11 @@
         transform: scale(0.97);
       }
       .btn-primary {
-        background: var(--accent);
+        background: var(--ink);
         color: #fff;
       }
       .btn-primary:hover {
-        background: #0077ed;
+        background: #000000;
       }
       .btn-secondary {
         background: #fff;
@@ -96,45 +123,102 @@
 
       h1 {
         text-align: center;
-        font-size: 22px;
+        font-size: 20px;
         font-weight: 600;
         letter-spacing: -0.01em;
-        margin: 0 0 4px;
+        margin: 0 0 2px;
       }
       .subtitle {
         text-align: center;
-        font-size: 12.5px;
+        font-size: 12px;
         color: var(--muted);
-        margin: 0 0 28px;
+        margin: 0 0 6px;
         font-weight: 400;
       }
+      /* 3-col on wide desktop (1920x1080 kiosk): exhibit | activity | POS+notes */
       .columns {
         display: grid;
-        grid-template-columns: 1.5fr 1fr;
-        gap: 20px;
+        grid-template-columns: 1.05fr 1.15fr 0.9fr;
+        gap: 16px;
         align-items: start;
       }
+      /* iPad Air landscape / narrower desktop: 2-col, side column spans full width */
+      @media (max-width: 1400px) {
+        .columns {
+          grid-template-columns: 1.5fr 1fr;
+        }
+        .col-side {
+          grid-column: 1 / -1;
+        }
+        .col-side .bento-pos .pos-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
       .col-title {
-        font-size: 13px;
-        color: var(--ink);
-        font-weight: 600;
-        letter-spacing: 0.1em;
+        font-size: 12px;
+        color: var(--label);
+        font-weight: 700;
+        letter-spacing: 0.08em;
         text-transform: uppercase;
-        color: var(--accent);
-        margin: 0 0 14px;
-        border-radius: 12px;
+        margin: 0 0 8px;
       }
       .block {
-        margin-bottom: 24px;
+        margin-bottom: 14px;
+      }
+      /* ===== Emphasized result values ===== */
+      .val-md,
+      .val-lg,
+      .val-xl {
+        max-width: 140px !important;
+        width: 100% !important;
+        border-radius: 6px;
+        padding: 3px 2px !important;
+      }
+      .val-md {
+        font-size: 16px !important;
+        font-weight: 700 !important;
+      }
+      .val-lg {
+        font-size: 21px !important;
+        font-weight: 700 !important;
+      }
+      .val-xl {
+        font-size: 30px !important;
+        font-weight: 800 !important;
+      }
+      /* Notion-style pastel tags: computed value gets a soft tint, not a loud flat color */
+      .tag-gray {
+        background: #f1f1ef !important;
+        color: #787774 !important;
+      }
+      .tag-yellow {
+        background: #fdecc8 !important;
+        color: #976f0c !important;
+      }
+      .tag-orange {
+        background: #fadec9 !important;
+        color: #b35a00 !important;
+      }
+      .tag-blue {
+        background: #d3e5ef !important;
+        color: #1f5f8b !important;
+      }
+      .tag-purple {
+        background: #e8deee !important;
+        color: #6b3fa0 !important;
+      }
+      .tag-green {
+        background: #dbeddb !important;
+        color: #2f6846 !important;
       }
 
-      /* ===== Bento cards ===== */
+      /* ===== Bento cards: flat Notion-style panels, no gradients ===== */
       .bento {
-        border-radius: 18px;
-        padding: 20px 22px 16px;
-        margin-bottom: 18px;
-        background: #fbfbfd;
-        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 12px 14px 10px;
+        margin-bottom: 10px;
+        background: var(--panel);
+        border: 1px solid var(--line-strong);
       }
       .bento .block:last-child {
         margin-bottom: 0;
@@ -153,82 +237,61 @@
       }
       .bento-head .t {
         font-size: 13px;
-        font-weight: 600;
+        font-weight: 700;
         letter-spacing: -0.01em;
         color: var(--ink);
       }
-      .bento-exhibit {
-        background: linear-gradient(
-          180deg,
-          #f8fbff 0%,
-          #f7fbff 55%,
-          #fbfbfd 100%
-        );
-        border-color: #4d4d4d;
-      }
       .bento-exhibit .dot {
-        background: #0071e3;
-      }
-      .bento-activity {
-        background: linear-gradient(
-          180deg,
-          #f8fbff 0%,
-          #f7fbff 55%,
-          #fbfbfd 100%
-        );
-        border-color: #4d4d4d;
+        background: #2383e2;
       }
       .bento-activity .dot {
-        background: #0c00b1;
-      }
-      .bento-pos {
-        background: linear-gradient(
-          180deg,
-          hsla(0, 0%, 19%, 0.243) 0%,
-        );
-        border-color: #4d4d4d;
+        background: #9065b0;
       }
       .bento-pos .dot {
-        background: #1fa966;
+        background: #448361;
       }
 
       .sub-bento {
-        background: #ffffff;
+        background: #fbfbfa;
         border: 1px solid var(--line);
-        border-radius: 12px;
-        padding: 12px 14px 10px;
-        margin-bottom: 14px;
+        border-radius: 8px;
+        padding: 8px 10px 6px;
+        margin-bottom: 8px;
       }
       .sub-bento:last-child {
         margin-bottom: 0;
       }
       .sub-bento .lab-head {
-        margin-bottom: 6px;
+        margin-bottom: 4px;
       }
       .block-label {
         font-size: 11.5px;
         font-weight: 600;
         color: var(--label);
-        margin: 0 0 8px;
+        margin: 0 0 5px;
       }
+      /* ===== Notion-style database grid: full borders, quiet header row ===== */
       table {
         border-collapse: collapse;
         width: 100%;
+        border: 1px solid var(--line-strong);
       }
       th,
       td {
-        border-bottom: 1px solid var(--line);
-        padding: 6px 4px;
+        border: 1px solid var(--line);
+        padding: 4px 5px;
         text-align: center;
         font-size: 11.5px;
         font-weight: 400;
       }
       th {
-        font-weight: 500;
+        background: #f7f6f4;
+        font-weight: 600;
         color: var(--label);
-        font-size: 10px;
+        font-size: 9.5px;
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
         border-bottom: 1px solid var(--line-strong);
-        padding-bottom: 6px;
       }
       th.rowlabel,
       td.rowlabel {
@@ -237,16 +300,16 @@
         font-weight: 500;
         font-size: 10.5px;
       }
+      tr:hover td {
+        background: rgba(55, 53, 47, 0.03);
+      }
       tr.total td {
         font-weight: 600;
-        border-top: 1px solid var(--ink);
-        border-bottom: 1px solid var(--ink);
-        background: #fafafa;
+        background: #f7f6f4;
       }
       tr.total-room td {
         font-weight: 600;
-        background: #f5f5f7;
-        border-top: 1px solid var(--line-strong);
+        background: #f1f1ef;
       }
       input[type="text"] {
         width: 100%;
@@ -256,14 +319,61 @@
         text-align: center;
         background: transparent;
         font-family: inherit;
-        font-size: 11.5px;
+        font-size: 12px;
         color: var(--ink);
-        padding: 2px 0;
+        padding: 1px 0;
         border-radius: 0;
       }
       input[type="text"].wide {
         max-width: none;
         text-align: left;
+      }
+      /* ===== +/- stepper next to numeric cells ===== */
+      .counter {
+        display: inline-flex;
+        align-items: stretch;
+        justify-content: center;
+        gap: 2px;
+        width: 100%;
+      }
+      .counter input[type="text"] {
+        flex: 1 1 auto;
+        min-width: 0;
+        max-width: 40px;
+      }
+      .counter-steps {
+        display: flex;
+        flex-direction: column;
+        flex: none;
+      }
+      .counter-btn {
+        appearance: none;
+        border: 1px solid var(--line-strong);
+        background: #fff;
+        color: var(--label);
+        font-family: inherit;
+        font-size: 9px;
+        line-height: 1;
+        padding: 0;
+        width: 16px;
+        height: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+      }
+      .counter-btn:hover {
+        background: #f0f0f2;
+      }
+      .counter-btn:active {
+        background: #e2e2e6;
+      }
+      .counter-up {
+        border-radius: 3px 3px 0 0;
+        border-bottom: none;
+      }
+      .counter-down {
+        border-radius: 0 0 3px 3px;
       }
       input::placeholder {
         color: #c7c7cc;
@@ -277,7 +387,7 @@
         display: flex;
         align-items: baseline;
         justify-content: space-between;
-        margin-bottom: 8px;
+        margin-bottom: 5px;
       }
       .lab-head .name {
         font-size: 13px;
@@ -290,9 +400,9 @@
         letter-spacing: 0.06em;
       }
       .summary {
-        margin-top: 28px;
-        padding-top: 18px;
-        border-top: 1px solid var(--ink);
+        margin-top: 10px;
+        padding-top: 8px;
+        border-top: 1px solid var(--line-strong);
         display: grid;
         grid-template-columns: repeat(4, 1fr);
         gap: 20px;
@@ -301,9 +411,10 @@
         text-align: center;
       }
       .summary .stat .lbl {
-        font-size: 10px;
+        font-size: 11px;
+        font-weight: 600;
         color: var(--label);
-        margin-bottom: 5px;
+        margin-bottom: 4px;
       }
       .summary .stat input {
         max-width: none;
@@ -315,36 +426,40 @@
       .pos-grid {
         display: grid;
         grid-template-columns: 1fr 1fr;
-        gap: 14px;
-        margin-top: 10px;
+        gap: 10px;
+        margin-top: 6px;
       }
-      .pos-col-activity {
-        background: #ffffff;
-        border: 1px solid #e9e9e9;
-        border-radius: 12px;
-        padding: 12px 14px 10px;
+      .pos-col-activity,
+      .pos-col-summary {
+        background: #fbfbfa;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 8px 10px 6px;
       }
       .sub-card-walkin {
-        background: #ffffff;
-        border: 1px solid #e7e7e7;
-        border-radius: 12px;
-        padding: 12px 14px 10px;
+        background: #fbfbfa;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 8px 10px 6px;
       }
       .sub-card-group {
-        background: #ffffff;
-        border: 1px solid #f6f6f6;
-        border-radius: 12px;
-        padding: 12px 14px 10px;
+        background: #fbfbfa;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 8px 10px 6px;
       }
       footer {
         text-align: center;
         font-size: 10px;
         color: var(--muted);
-        margin-top: 28px;
+        margin-top: 12px;
       }
       @media (max-width: 900px) {
         .columns {
           grid-template-columns: 1fr;
+        }
+        .col-side {
+          grid-column: auto;
         }
         .summary {
           grid-template-columns: repeat(2, 1fr);
@@ -420,33 +535,30 @@
 
       .notes-block {
         display: block;
-        margin: 12px 0;
+        margin: 10px 0 0;
       }
       .notes-block .lbl {
         font-weight: 600;
-        margin-bottom: 6px;
-        color: #333;
+        font-size: 12px;
+        margin-bottom: 5px;
+        color: var(--label);
       }
       .notes-block textarea {
         width: 100%;
-        min-height: 140px;
-        padding: 12px;
-        border: 1px solid #e0e6ef;
+        min-height: 90px;
+        padding: 10px;
+        border: 1px solid var(--line-strong);
         border-radius: 8px;
-        box-shadow: 0 1px 4px rgba(25, 40, 60, 0.06) inset;
-        background: linear-gradient(180deg, #fff, #fbfdff);
+        background: var(--panel);
         font-family: inherit;
         font-size: 14px;
-        color: #1b1f23;
+        color: var(--ink);
         resize: vertical;
-        transition:
-          box-shadow 0.12s ease,
-          border-color 0.12s ease;
+        transition: border-color 0.12s ease;
       }
       .notes-block textarea:focus {
         outline: none;
-        border-color: #6ea8fe;
-        box-shadow: 0 4px 18px rgba(110, 168, 254, 0.18);
+        border-color: var(--accent);
       }
 
       /* ===== Print: force everything onto one A4 page ===== */
@@ -455,12 +567,22 @@
           size: A4 Landscape;
           margin: 5mm;
         }
+        /* Paper is static: kill every animation/transition (gradients, hover fx, etc.) */
+        *,
+        *::before,
+        *::after {
+          animation: none !important;
+          transition: none !important;
+        }
         html,
         body {
           width: 100%;
           height: 100%;
           padding: 0 !important;
           margin: 0 !important;
+          background: var(--bg) !important;
+          -webkit-print-color-adjust: exact;
+          print-color-adjust: exact;
         }
         .toolbar {
           display: none !important;
@@ -473,85 +595,90 @@
           padding: 0 !important;
           transform-origin: top left;
         }
-        h1 {
+        h1,
+        .page-title {
           font-size: 13px;
           margin-bottom: 1px;
+          color: var(--ink) !important;
         }
         .subtitle {
           font-size: 7.5px;
-          margin-bottom: 5px;
-        }
-        .col-title {
-          font-size: 7.5px;
-          margin-bottom: 3px;
-          padding-bottom: 2px;
-        }
-        .block {
           margin-bottom: 4px;
         }
-        .block-label {
-          font-size: 7.5px;
+        .col-title {
+          font-size: 8px;
           margin-bottom: 2px;
+          padding-bottom: 1px;
+        }
+        .block {
+          margin-bottom: 3px;
+        }
+        .block-label {
+          font-size: 7px;
+          margin-bottom: 1px;
         }
         th,
         td {
           padding: 1px 2px;
-          font-size: 6.5px;
+          font-size: 6.3px;
         }
         th {
-          font-size: 6px;
-          padding-bottom: 2px;
+          font-size: 5.8px;
+          padding-bottom: 1px;
         }
         th.rowlabel,
         td.rowlabel {
-          font-size: 6.3px;
+          font-size: 6px;
         }
         input[type="text"] {
-          font-size: 6.5px;
-          padding: 1px 0;
+          font-size: 6.3px;
+          padding: 0.5px 0;
+        }
+        /* Drop the +/- steppers on paper, back to a plain numeric cell */
+        .counter-steps {
+          display: none !important;
+        }
+        .counter {
+          width: auto !important;
+        }
+        .counter input[type="text"] {
+          max-width: none !important;
         }
         .staff-select,
         .inspirelab-activity-select,
         .innovationspace-activity-select {
-          font-size: 6px;
+          font-size: 5.8px;
         }
         .lab-head {
-          margin-bottom: 2px;
+          margin-bottom: 1px;
         }
         .lab-head .name {
-          font-size: 8px;
+          font-size: 7.5px;
         }
         .lab-head .tag {
-          font-size: 5.5px;
+          font-size: 5.3px;
         }
+        /* 3-col print layout: exhibit | activity | POS+notes, mirrors screen */
         .columns {
-          gap: 8px;
-          grid-template-columns: 1.5fr 1fr;
+          gap: 5px;
+          grid-template-columns: 1fr 1.05fr 0.85fr;
         }
         .pos-grid {
-          gap: 8px;
+          gap: 5px;
           margin-top: 2px;
           grid-template-columns: 1fr 1fr;
         }
         .summary {
-          margin-top: 5px;
-          padding-top: 4px;
-          gap: 8px;
+          margin-top: 4px;
+          padding-top: 3px;
+          gap: 6px;
         }
         .summary .stat .lbl {
           font-size: 6px;
         }
-        .summary .stat input {
-          font-size: 11px;
-        }
-        textarea#notes {
-          min-height: 24px !important;
-          font-size: 6.3px;
-          padding: 3px !important;
-        }
         footer {
           font-size: 5.5px;
-          margin-top: 4px;
+          margin-top: 3px;
         }
         footer + p {
           display: none;
@@ -566,83 +693,119 @@
           font-size: 7px;
         }
         img {
-          height: 22px !important;
+          height: 18px !important;
           margin: 0 4px !important;
         }
         div[style*="text-align:center; margin:16px 0"] {
-          margin: 3px 0 !important;
+          margin: 2px 0 !important;
         }
 
         .bento {
-          border-radius: 6px;
-          padding: 5px 6px 3px;
-          margin-bottom: 5px;
+          border-radius: 5px;
+          padding: 3px 4px 2px;
+          margin-bottom: 3px;
           -webkit-print-color-adjust: exact;
           print-color-adjust: exact;
         }
-        
-        textarea#notes {
-          border: 1px solid var(--line-strong) !important;
-          border-radius: 4px;
-          font-family: inherit !important;
-          resize: both;
-          overflow: auto;
-        }
 
-      .notes-block {
-        display: block;
-        margin: 12px 0;
-      }
-      .notes-block .lbl {
-        font-weight: 200;
-        margin-bottom: 3px;
-        font-size: 7px;
-        color: #333;
-      }
-      .notes-block textarea {
-        width: 70%;
-        min-height: 140px;
-        padding: 12px;
-        font-size: 8px;
-      }
+        /* Notes now lives in the narrow side column: keep it short so the page stays one A4 sheet */
+        .notes-block {
+          display: block;
+          margin: 3px 0 0;
+        }
+        .notes-block .lbl {
+          font-weight: 600;
+          margin-bottom: 1px;
+          font-size: 6.3px;
+          color: #333;
+        }
+        .notes-block textarea,
+        textarea#notes {
+          width: 100% !important;
+          min-height: 26px !important;
+          padding: 2px !important;
+          font-size: 6.3px;
+          border: 1px solid var(--line-strong) !important;
+          border-radius: 3px;
+          font-family: inherit !important;
+          resize: none;
+          overflow: hidden;
+        }
 
         .bento-head {
-          margin-bottom: 3px;
-          gap: 4px;
+          margin-bottom: 2px;
+          gap: 3px;
         }
         .bento-head .dot {
-          width: 5px;
-          height: 5px;
+          width: 4px;
+          height: 4px;
         }
         .bento-head .t {
-          font-size: 8px;
+          font-size: 7px;
         }
         .sub-bento {
-          padding: 4px 5px 3px;
-          margin-bottom: 4px;
-          border-radius: 6px;
+          padding: 3px 4px 2px;
+          margin-bottom: 3px;
+          border-radius: 5px;
         }
         .pos-col-activity {
-          padding: 4px 5px 3px;
-          border-radius: 6px;
+          padding: 3px 4px 2px;
+          border-radius: 5px;
         }
         .pos-col-summary {
-          padding: 4px 5px 3px;
-          border-radius: 6px;
+          padding: 3px 4px 2px;
+          border-radius: 5px;
         }
         .sub-card-walkin {
-          padding: 4px 5px 3px;
-          border-radius: 6px;
+          padding: 3px 4px 2px;
+          border-radius: 5px;
         }
         .sub-card-group {
-          padding: 4px 5px 3px;
-          border-radius: 6px;
+          padding: 3px 4px 2px;
+          border-radius: 5px;
+        }
+
+        /* Important totals stay big & bold on paper, even though data-entry cells are tiny */
+        .val-md,
+        .val-lg,
+        .val-xl {
+          max-width: 62px !important;
+          padding: 0.5px 1px !important;
+        }
+        .val-md {
+          font-size: 8px !important;
+        }
+        .val-lg {
+          font-size: 9.5px !important;
+          max-width: 72px !important;
+        }
+        .val-xl {
+          font-size: 13px !important;
+          max-width: 84px !important;
         }
       }
     </style>
   </head>
   <body>
     <div class="toolbar">
+      <span id="sheetStatus" class="print:hidden" style="font-size:12px;color:var(--muted);align-self:center;"></span>
+      <a class="btn btn-secondary" href="dashboard.html" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="7" height="9"></rect>
+          <rect x="14" y="3" width="7" height="5"></rect>
+          <rect x="14" y="12" width="7" height="9"></rect>
+          <rect x="3" y="16" width="7" height="5"></rect>
+        </svg>
+        Dashboard
+      </a>
+      <button class="btn btn-secondary" onclick="saveToSheet()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2Z"></path>
+          <polyline points="17 21 17 13 7 13 7 21"></polyline>
+          <polyline points="7 3 7 8 15 8"></polyline>
+        </svg>
+        บันทึกลง Sheet
+      </button>
       <button class="btn btn-secondary" onclick="window.print()">
         <svg
           viewBox="0 0 24 24"
@@ -678,7 +841,7 @@
     </div>
 
     <div class="sheet">
-      <h1>แบบบันทึกจำนวนผู้เข้าชมกิจกรรม</h1>
+      <h1 class="page-title">แบบบันทึกจำนวนผู้เข้าชมกิจกรรม</h1>
       <p class="subtitle">จัสตุรัสวิทยาศาสตร์ อพวช. เชียงใหม่</p>
 
       <div class="date-row">
@@ -831,6 +994,7 @@
                     รวมเด็กไทย<br /><input
                       type="text"
                       id="walkin_child_th_total"
+                      class="tag-gray"
                       readonly
                       placeholder="0"
                     />
@@ -839,6 +1003,7 @@
                     รวมผู้ใหญ่ไทย<br /><input
                       type="text"
                       id="walkin_adult_th_total"
+                      class="tag-gray"
                       readonly
                       placeholder="0"
                     />
@@ -847,6 +1012,7 @@
                     รวมเด็กต่างชาติ<br /><input
                       type="text"
                       id="walkin_child_intl_total"
+                      class="tag-gray"
                       readonly
                       placeholder="0"
                     />
@@ -855,21 +1021,22 @@
                     รวมผู้ใหญ่ต่างชาติ<br /><input
                       type="text"
                       id="walkin_adult_intl_total"
+                      class="tag-gray"
                       readonly
                       placeholder="0"
                     />
                   </td>
                 </tr>
                 <tr class="total">
-                  <td class="rowlabel">ยอดรวม Walkin <st</td>
+                  <td class="rowlabel">ยอดรวม Walkin</td>
                   <td class="rowlabel">
                     ยอดรวมเด็ก Walkin<br /><input
                       type="text"
                       id="walkin_child_grand_total"
                       readonly
                       placeholder="0"
-                      style="font-size:15px; background-color:#faf2d0; text-align:center; margin:0 auto; display:block;"
-
+                      class="val-md tag-yellow"
+                      style="text-align:center; margin:0 auto; display:block;"
                     />
                   </td>
                   <td class="rowlabel">
@@ -878,7 +1045,7 @@
                       id="walkin_adult_grand_total"
                       readonly
                       placeholder="0"
-                      style="font-size:15px; background-color:#faf2d0;"
+                      class="val-md tag-yellow"
                     />
                   </td>
                   <td class="rowlabel" colspan="2">
@@ -887,7 +1054,7 @@
                       id="walkin_grand_total"
                       readonly
                       placeholder="0"
-                      style="font-size:15px; background-color:#f9db54;"
+                      class="val-lg tag-orange"
                     />
                   </td>
                 </tr>
@@ -1146,6 +1313,7 @@
                       type="text"
                       name="group_child_total"
                       id="group_child_total"
+                      class="tag-gray"
                       placeholder="0"
                       readonly
                       style="text-align:center;"
@@ -1156,6 +1324,7 @@
                       type="text"
                       name="group_adult_total"
                       id="group_adult_total"
+                      class="tag-gray"
                       placeholder="0"
                       readonly
                       style="text-align:center;"
@@ -1170,7 +1339,8 @@
                       id="group_child_grand_total"
                       readonly
                       placeholder="0"
-                      style="font-size:15px; background-color:#fff7d5; text-align:center;"
+                      class="val-md tag-yellow"
+                      style="text-align:center;"
                     />
                   </td>
                   <td class="rowlabel" style="text-align:center;">
@@ -1179,7 +1349,8 @@
                       id="group_adult_grand_total"
                       readonly
                       placeholder="0"
-                      style="font-size:15px; background-color:#fff7d5; text-align:center;"
+                      class="val-md tag-yellow"
+                      style="text-align:center;"
                     />
                   </td>
                 </tr>
@@ -1190,7 +1361,8 @@
                       id="group_grand_total"
                       readonly
                       placeholder="0"
-                      style="font-size:15px; background-color:#f9db54; width:100%; text-align:center;"
+                      class="val-lg tag-orange"
+                      style="width:100%; text-align:center;"
                     />
                   </td>
                 </tr>
@@ -1208,18 +1380,20 @@
                 <tr>
                   <td></td>
                   <td>
-                    <input 
-                    type="text" 
-                    id="exhibition_total_child" 
-                    readonly 
-                    style="font-size:15px; background-color:#fff7d5; text-align:center;"
+                    <input
+                    type="text"
+                    id="exhibition_total_child"
+                    readonly
+                    class="val-md tag-yellow"
+                    style="text-align:center;"
                     />
                   </td>
                   <td>
-                    <input type="text" 
-                    id="exhibition_total_adult" 
-                    readonly 
-                    style="font-size:15px; background-color:#fff7d5; text-align:center;"/>
+                    <input type="text"
+                    id="exhibition_total_adult"
+                    readonly
+                    class="val-md tag-yellow"
+                    style="text-align:center;"/>
                   </td>
                 </tr>
 
@@ -1230,26 +1404,17 @@
                       type="text"
                       id="exhibition_grand_total"
                       readonly
-                      style="font-size:20px; background-color:#ff9d26; text-align:center; margin:0 auto; display:block;"/>
+                      class="val-xl tag-orange"
+                      style="text-align:center; margin:0 auto; display:block;"/>
                   </td>
                 </tr>
               </table>
             </div>
           </div>
           <!-- /bento-exhibit -->
-        <div class="stat notes-block">
-            <div class="lbl">หมายเหตุ</div>
-
-            <textarea
-              name="notes"
-              id="notes"
-              placeholder="ใส่หมายเหตุต่างๆ ที่นี่"
-            ></textarea>
-          </div>
-          
         </div>
 
-        <!-- ================= RIGHT: กิจกรรม ================= -->
+        <!-- ================= MIDDLE: กิจกรรม ================= -->
         <div>
           <p class="col-title">ส่วนกิจกรรม</p>
           <div class="bento bento-activity">
@@ -1686,6 +1851,7 @@
                       type="text"
                       name="inspire_child_total"
                       id="inspire_child_total"
+                      class="tag-gray"
                       readonly
                     />
                   </td>
@@ -1696,6 +1862,7 @@
                       type="text"
                       name="inspire_adult_total"
                       id="inspire_adult_total"
+                      class="tag-gray"
                       readonly
                     />
                   </td>
@@ -1746,7 +1913,7 @@
                       name="inspire_rooms_total"
                       id="inspire_rooms_total"
                       readonly
-                      style="font-size:15px; background-color:#acdbff;"
+                      class="val-lg tag-blue"
                     />
                   </td>
 
@@ -2181,6 +2348,7 @@
                       type="text"
                       name="innovation_child_total"
                       id="innovation_child_total"
+                      class="tag-gray"
                       readonly
                     />
                   </td>
@@ -2191,6 +2359,7 @@
                       type="text"
                       name="innovation_adult_total"
                       id="innovation_adult_total"
+                      class="tag-gray"
                       readonly
                     />
                   </td>
@@ -2241,8 +2410,7 @@
                       name="innovation_rooms_total"
                       id="innovation_rooms_total"
                       readonly
-                      style="font-size:15px; background-color:#acdbff;"
-
+                      class="val-lg tag-blue"
                     />
                   </td>
 
@@ -2256,9 +2424,10 @@
             <!-- /sub-bento innovation -->
           </div>
           <!-- /bento-activity -->
-          <!-- Styled notes block -->
+        </div>
 
-          
+        <!-- ================= SIDE: POS + หมายเหตุ ================= -->
+        <div class="col-side">
           <div class="bento bento-pos">
             <div class="bento-head">
               <span class="dot"></span><span class="t">POS</span>
@@ -2371,8 +2540,7 @@
                           id="external_rooms_total"
                           placeholder="0"
                           readonly
-                          style="font-size:15px; background-color:#acdbff;"
-
+                          class="val-lg tag-blue"
                         />
                       </td>
                     </tr>
@@ -2392,6 +2560,7 @@
                           type="text"
                           name="pos_child_th"
                           id="pos_child_th"
+                      class="tag-gray"
                           placeholder="0"
                           readonly
                         />
@@ -2404,6 +2573,7 @@
                           type="text"
                           name="pos_adult_th"
                           id="pos_adult_th"
+                      class="tag-gray"
                           placeholder="0"
                           readonly
                         />
@@ -2416,6 +2586,7 @@
                           type="text"
                           name="pos_child_intl"
                           id="pos_child_intl"
+                      class="tag-gray"
                           placeholder="0"
                           readonly
                         />
@@ -2430,6 +2601,7 @@
                           type="text"
                           name="pos_adult_intl"
                           id="pos_adult_intl"
+                      class="tag-gray"
                           placeholder="0"
                           readonly
                         />
@@ -2442,37 +2614,46 @@
             </div>
           </div>
           <!-- /bento-pos -->
-        </div>
-        
-      </div>
 
-      <div class="summary" style="display:flex; justify-content:center; gap:24px; align-items:flex-start;">
-        <div class="stat">
-          <div class="lbl" style="font-size:12px;">รวมยอดการทำกิจกรรม</div>
+          <div class="summary" style="display:flex; justify-content:center; flex-wrap:wrap; gap:10px; align-items:flex-start;">
+            <div class="stat">
+              <div class="lbl" style="font-size:11px; font-weight:600;">รวมยอดการทำกิจกรรม</div>
 
-          <input
-            type="text"
-            name="summary_activity_total"
-            id="summary_activity_total"
-            readonly
-            placeholder="0"
-            style="font-size:25px; background-color:#60baff;"
-          />
-        </div>
+              <input
+                type="text"
+                name="summary_activity_total"
+                id="summary_activity_total"
+                readonly
+                placeholder="0"
+                class="val-xl tag-purple"
+              />
+            </div>
 
-        <div class="stat">
-          <div class="lbl" style="font-size:12px;"> รวมยอดผู้เข้าร่วมกิจกรรมทั้งหมด (กิจกรรม+นิทรรศการ)
+            <div class="stat">
+              <div class="lbl" style="font-size:11px; font-weight:600;">รวมยอดผู้เข้าร่วมกิจกรรมทั้งหมด (กิจกรรม+นิทรรศการ)</div>
+
+              <input
+                type="text"
+                name="summary_AllDay_participants"
+                id="summary_AllDay_participants"
+                readonly
+                placeholder="0"
+                class="val-xl tag-green"
+              />
+            </div>
           </div>
 
-          <input
-            type="text"
-            name="summary_AllDay_participants"
-            id="summary_AllDay_participants"
-            readonly
-            placeholder="0"
-            style="font-size:25px; background-color:#95ff23;"
-          />
+          <div class="stat notes-block">
+            <div class="lbl">หมายเหตุ</div>
+
+            <textarea
+              name="notes"
+              id="notes"
+              placeholder="ใส่หมายเหตุต่างๆ ที่นี่"
+            ></textarea>
+          </div>
         </div>
+
       </div>
 
       <footer>จัสตุรัสวิทยาศาสตร์ อพวช. เชียงใหม่</footer>
@@ -2522,6 +2703,42 @@
         "พฤศจิกายน",
         "ธันวาคม",
       ];
+
+      // ===== Google Sheet logging =====
+      // Deploy Code.gs as a Web App (Execute as: Me, Access: Anyone) and paste
+      // the /exec URL below. Leave blank to disable the "บันทึกลง Sheet" button.
+      const SHEET_WEBAPP_URL = "";
+
+      function collectFormData() {
+        const data = {};
+        document.querySelectorAll(".sheet [id]").forEach((el) => {
+          if (!el.id) return;
+          data[el.id] = el.value !== undefined ? el.value : el.textContent;
+        });
+        return data;
+      }
+
+      async function saveToSheet() {
+        const statusEl = document.getElementById("sheetStatus");
+        if (!SHEET_WEBAPP_URL) {
+          if (statusEl)
+            statusEl.textContent = "ยังไม่ได้ตั้งค่า SHEET_WEBAPP_URL";
+          return;
+        }
+        if (statusEl) statusEl.textContent = "กำลังบันทึก...";
+        try {
+          await fetch(SHEET_WEBAPP_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "text/plain" },
+            body: JSON.stringify(collectFormData()),
+          });
+          // no-cors: response is opaque, assume success if fetch didn't throw
+          if (statusEl) statusEl.textContent = "บันทึกลง Sheet แล้ว ✓";
+        } catch (err) {
+          if (statusEl) statusEl.textContent = "บันทึกไม่สำเร็จ: " + err.message;
+        }
+      }
 
       document
         .getElementById("visitDate")
@@ -2957,6 +3174,59 @@
         document.getElementById("summary_AllDay_participants").value =
           activityTotal + exhibitionTotal;
       }
+
+      // =====================
+      // ปุ่ม +/- ข้าง Cell ตัวเลข (เพิ่ม/ลดค่าแล้วยิง event input เดิม)
+      // =====================
+      function addCounterButtons() {
+        document
+          .querySelectorAll('input[type="text"][oninput]:not([readonly])')
+          .forEach(function (inp) {
+            if (inp.closest(".counter")) return;
+
+            const wrap = document.createElement("span");
+            wrap.className = "counter";
+            inp.parentNode.insertBefore(wrap, inp);
+            wrap.appendChild(inp);
+
+            const steps = document.createElement("span");
+            steps.className = "counter-steps";
+
+            const up = document.createElement("button");
+            up.type = "button";
+            up.className = "counter-btn counter-up";
+            up.textContent = "+";
+            up.setAttribute("aria-label", "เพิ่ม");
+            up.tabIndex = -1;
+
+            const down = document.createElement("button");
+            down.type = "button";
+            down.className = "counter-btn counter-down";
+            down.textContent = "−";
+            down.setAttribute("aria-label", "ลด");
+            down.tabIndex = -1;
+
+            steps.appendChild(up);
+            steps.appendChild(down);
+            wrap.appendChild(steps);
+
+            function step(delta) {
+              const v = Math.max(0, (parseInt(inp.value) || 0) + delta);
+              inp.value = v;
+              inp.dispatchEvent(new Event("input", { bubbles: true }));
+            }
+
+            up.addEventListener("click", function (e) {
+              e.preventDefault();
+              step(1);
+            });
+            down.addEventListener("click", function (e) {
+              e.preventDefault();
+              step(-1);
+            });
+          });
+      }
+      document.addEventListener("DOMContentLoaded", addCounterButtons);
 
       // =====================
       // โหลดครั้งแรก
